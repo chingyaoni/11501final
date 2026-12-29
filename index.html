@@ -1,0 +1,3102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>一上國語期末考複習樂園</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #FAF6F0;
+  --bg-dot: #EBDCCF;
+  --card: #FFFFFF;
+  --ink: #4A3931;
+  --ink-soft: #7E6B60;
+  --border: #594638;
+  --shadow: #E4D5C5;
+  --peach: #FF8E7B;
+  --peach-soft: #FFF1EE;
+  --mint: #49C5B6;
+  --mint-soft: #E9FAF7;
+  --lemon: #FFB946;
+  --lemon-soft: #FFF7E5;
+  --sky: #65B2F5;
+  --sky-soft: #ECF6FF;
+  --lavender: #9B85EB;
+  --lavender-soft: #F3EEFF;
+  --green: #4FC07C;
+  --green-soft: #EAF9F0;
+  --rose: #F16B7A;
+  --rose-soft: #FFEFF1;
+  --font-ui: 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Noto Sans TC', 'PingFang TC', 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-kai: 'BiauKai', 'Kaiti TC', 'DFKai-SB', 'TW-Kai', 'Zen Maru Gothic', serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* App Shell */
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  gap: 10px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--card);
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 14px;
+  box-shadow: 0 4px 0 var(--shadow);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+}
+
+.nav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 15px;
+  border: 2.5px solid var(--border);
+  background: #FFFDF9;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s;
+  white-space: nowrap;
+}
+
+.nav-tab:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--shadow);
+}
+
+.nav-tab.active[data-mod="ws123"] { background: var(--peach); color: #FFF; box-shadow: 0 3px 0 #D86A59; }
+.nav-tab.active[data-mod="ws4"] { background: var(--mint); color: #FFF; box-shadow: 0 3px 0 #319F92; }
+.nav-tab.active[data-mod="ws56"] { background: var(--lemon); color: #4A3931; box-shadow: 0 3px 0 #D69123; }
+.nav-tab.active[data-mod="mistakes"] { background: var(--lavender); color: #FFF; box-shadow: 0 3px 0 #7660C8; }
+
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--rose);
+  color: #FFF;
+  font-size: 12px;
+  font-weight: 900;
+  border: 2px solid var(--border);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--lemon-soft);
+  border: 2.5px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 0 2px 0 var(--shadow);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 13px;
+  border: 2px solid var(--border);
+  background: #FFFDF9;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--shadow);
+}
+
+.icon-btn.on { background: var(--sky-soft); }
+.icon-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--shadow); }
+
+/* Control Bar */
+.ctrlbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--card);
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 7px 12px;
+  box-shadow: 0 3px 0 var(--shadow);
+  flex-shrink: 0;
+}
+
+.ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ctrl-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  margin-right: 2px;
+}
+
+.seg {
+  display: inline-flex;
+  background: #F4EDE4;
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+
+.seg-btn.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(89,70,56,0.18);
+}
+
+.seg-btn.active.c-peach { background: var(--peach); color: #FFF; }
+.seg-btn.active.c-mint { background: var(--mint); color: #FFF; }
+.seg-btn.active.c-lemon { background: var(--lemon); color: #4A3931; }
+.seg-btn.active.c-sky { background: var(--sky); color: #FFF; }
+.seg-btn.active.c-lavender { background: var(--lavender); color: #FFF; }
+
+.pool-info {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: #FAF3EA;
+  border: 2px dashed #D7C3AE;
+  border-radius: 11px;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Main Workspace (Single-Screen Split) */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.panel {
+  background: var(--card);
+  border: 2.5px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-left {
+  flex: 1.18;
+  padding: 16px 20px;
+  position: relative;
+}
+
+.panel-right {
+  flex: 0.92;
+  padding: 16px 18px;
+  background: #FFFDF9;
+}
+
+.panel-full {
+  flex: 1;
+  padding: 16px 20px;
+}
+
+/* Progress Header inside Left Panel */
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 2px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 900;
+  background: var(--peach-soft);
+}
+
+.tag-pill.mint { background: var(--mint-soft); }
+.tag-pill.lemon { background: var(--lemon-soft); }
+.tag-pill.lavender { background: var(--lavender-soft); }
+.tag-pill.sky { background: var(--sky-soft); }
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdot {
+  width: 24px;
+  height: 10px;
+  border-radius: 99px;
+  border: 2px solid var(--border);
+  background: #F4EDE4;
+  transition: all 0.2s;
+}
+
+.pdot.current { width: 34px; background: var(--lemon); }
+.pdot.done { background: var(--green); }
+.pdot.wrong { background: var(--rose); }
+
+/* Vertical Right-Side Zhuyin (Taiwan Elementary Authentic) */
+.ruby-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 10px;
+  column-gap: 2px;
+  line-height: 1.2;
+}
+
+.rchar {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+
+.rchar.punct {
+  margin: 0;
+}
+
+.rhan {
+  font-size: var(--han-size, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.rzhu {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1px;
+  font-family: 'Noto Sans TC', 'PingFang TC', sans-serif;
+  font-size: var(--zhu-size, 11px);
+  font-weight: 700;
+  color: #6B574B;
+  line-height: 1;
+}
+
+.hide-aux-zhuyin .rchar.aux .rzhu {
+  visibility: hidden;
+}
+
+.rz-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.02;
+}
+
+.rz-dot {
+  font-size: 1em;
+  line-height: 0.7;
+  margin-bottom: 1px;
+}
+
+.rz-tone {
+  font-size: 0.95em;
+  margin-left: 0.5px;
+  line-height: 1;
+  align-self: center;
+}
+
+/* Interactive Blanks in Sentences (Module 1) */
+.blank-unit {
+  display: inline-flex;
+  align-items: center;
+  margin: 2px 5px;
+  padding: 4px 7px;
+  border-radius: 14px;
+  border: 2.5px solid #D9C4AF;
+  background: #FFFBF4;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.blank-unit.active {
+  border-color: var(--peach);
+  background: var(--peach-soft);
+  box-shadow: 0 0 0 3px rgba(255, 142, 123, 0.28);
+  transform: translateY(-1px);
+}
+
+.blank-unit.correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.blank-unit.wrong {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.blank-char-box {
+  width: 48px;
+  height: 48px;
+  border: 2.5px dashed var(--border);
+  border-radius: 10px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 31px;
+  font-weight: 900;
+  color: var(--ink);
+  position: relative;
+}
+
+.blank-unit.active .blank-char-box {
+  border-style: solid;
+  border-color: var(--peach);
+}
+
+.blank-unit.correct .blank-char-box {
+  border-style: solid;
+  border-color: var(--green);
+  color: #217A46;
+}
+
+.blank-unit.wrong .blank-char-box {
+  border-style: solid;
+  border-color: var(--rose);
+  color: #C93A4A;
+}
+
+.blank-zhu-box {
+  min-width: 24px;
+  height: 48px;
+  margin-left: 4px;
+  border: 2.5px dashed var(--border);
+  border-radius: 9px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 3px;
+}
+
+.blank-unit.active .blank-zhu-box {
+  border-style: solid;
+  border-color: var(--peach);
+}
+
+.blank-unit.correct .blank-zhu-box {
+  border-style: solid;
+  border-color: var(--green);
+}
+
+.blank-unit.wrong .blank-zhu-box {
+  border-style: solid;
+  border-color: var(--rose);
+}
+
+.blank-target-han {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.blank-idx {
+  position: absolute;
+  top: -9px;
+  left: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--border);
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blank-unit.active .blank-idx { background: var(--peach); }
+.blank-unit.correct .blank-idx { background: var(--green); }
+.blank-unit.wrong .blank-idx { background: var(--rose); }
+
+.sentence-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #FFFDF8;
+  border: 2px solid #EDE0D2;
+  border-radius: 20px;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+/* Feedback Banner */
+.q-footer {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 50px;
+  flex-shrink: 0;
+}
+
+.mascot-bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  background: #FAF3EA;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 7px 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.mascot-bubble.good { background: var(--green-soft); border-color: #2E8B57; color: #1E6B40; }
+.mascot-bubble.bad { background: var(--rose-soft); border-color: #D44E5E; color: #A62B3A; }
+
+/* Action Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  border: 2.5px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  background: #FFF;
+  color: var(--ink);
+  box-shadow: 0 3.5px 0 var(--shadow);
+  transition: transform 0.1s, box-shadow 0.1s;
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--peach); color: #FFF; box-shadow: 0 3.5px 0 #D86A59; }
+.btn-mint { background: var(--mint); color: #FFF; box-shadow: 0 3.5px 0 #2E9B8E; }
+.btn-lemon { background: var(--lemon); color: #4A3931; box-shadow: 0 3.5px 0 #D69123; }
+.btn-green { background: var(--green); color: #FFF; box-shadow: 0 3.5px 0 #31945A; }
+.btn-rose { background: var(--rose); color: #FFF; box-shadow: 0 3.5px 0 #C44655; }
+.btn-sky { background: var(--sky); color: #FFF; box-shadow: 0 3.5px 0 #4289C8; }
+.btn-sm { padding: 7px 12px; font-size: 14px; border-radius: 13px; }
+
+/* Choice Mode (Right Panel) */
+.answer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.answer-prompt {
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  align-content: center;
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 122px;
+  padding: 14px;
+  border-radius: 22px;
+  border: 3px solid var(--border);
+  background: #FFFFFF;
+  box-shadow: 0 5px 0 var(--shadow);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+
+.choice-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--shadow);
+}
+
+.choice-card.big-char {
+  font-size: 56px;
+  font-weight: 900;
+}
+
+.choice-card.big-zhu {
+  --zhu-size: 26px;
+}
+
+.choice-card.picked-ok {
+  background: var(--green-soft);
+  border-color: var(--green);
+  box-shadow: 0 5px 0 #B0E3C3;
+}
+
+.choice-card.picked-ng {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  box-shadow: 0 5px 0 #F2BAC0;
+  animation: shake 0.32s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Handwriting Mode (Right Panel) */
+.hw-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+.hw-canvas-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.hw-box-wrap {
+  position: relative;
+  border: 3px solid var(--border);
+  border-radius: 20px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 0 var(--shadow);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.hw-box-wrap.tian {
+  width: 248px;
+  height: 248px;
+}
+
+.hw-box-wrap.tian.dual {
+  width: 192px;
+  height: 192px;
+}
+
+.hw-box-wrap.zhu-pad {
+  width: 175px;
+  height: 248px;
+}
+
+.hw-guide-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hw-trace-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.hw-trace-overlay.show {
+  opacity: 0.22;
+}
+
+.hw-trace-char {
+  font-family: var(--font-kai);
+  font-size: 186px;
+  line-height: 1;
+  color: #D64550;
+}
+
+.hw-box-wrap.dual .hw-trace-char {
+  font-size: 145px;
+}
+
+.hw-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hw-answer-card {
+  width: 132px;
+  height: 248px;
+  border: 3px dashed #D6C3B0;
+  border-radius: 20px;
+  background: #FFFBF4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.hw-answer-card.revealed {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.hw-ans-char {
+  font-family: var(--font-kai);
+  font-size: 92px;
+  line-height: 1.05;
+  color: #1E6B40;
+}
+
+.hw-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  border: 2.5px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.color-dot.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 3px var(--lemon);
+}
+
+/* Module 2: Sentence Patterns (WS4) */
+.ws4-brick-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #FFFDF7;
+  border: 2.5px solid #EBDCCB;
+  min-height: 98px;
+  margin-bottom: 12px;
+}
+
+.ws4-fixed-chip {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--lemon-soft);
+  border: 2.5px solid var(--border);
+  --han-size: 28px;
+  --zhu-size: 10px;
+}
+
+.ws4-slot-chip {
+  min-width: 92px;
+  padding: 8px 14px;
+  border-radius: 15px;
+  background: #FFFFFF;
+  border: 2.5px dashed #B5A190;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s;
+  --han-size: 28px;
+  --zhu-size: 10px;
+}
+
+.ws4-slot-chip.active {
+  border-style: solid;
+  border-color: var(--mint);
+  background: var(--mint-soft);
+  box-shadow: 0 0 0 3px rgba(73,197,182,0.28);
+}
+
+.ws4-slot-chip.filled {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--sky-soft);
+}
+
+.ws4-slot-hint {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.brick-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #FAF3EA;
+  border: 2px solid #E6D5C3;
+  flex: 1;
+  align-content: flex-start;
+  overflow-y: auto;
+}
+
+.brick-btn {
+  padding: 9px 15px;
+  border-radius: 15px;
+  border: 2.5px solid var(--border);
+  background: #FFFFFF;
+  box-shadow: 0 3px 0 var(--shadow);
+  cursor: pointer;
+  --han-size: 24px;
+  --zhu-size: 9.5px;
+  transition: transform 0.1s;
+}
+
+.brick-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+.brick-btn.selected { background: var(--mint); border-color: var(--border); }
+.brick-btn.selected .rhan, .brick-btn.selected .rzhu { color: #FFF; }
+
+.saved-sentences {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 145px;
+  overflow-y: auto;
+}
+
+.saved-item {
+  background: var(--green-soft);
+  border: 2px solid #7CC99A;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* WS4 Mode B: Authentic Vertical Worksheet Table */
+.vsheet-wrap {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 20px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.vsheet-table {
+  display: flex;
+  flex-direction: row-reverse; /* Right column = example, Left column = student writing */
+  border: 3px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 5px 0 var(--shadow);
+  width: 390px;
+  max-width: 100%;
+  height: 100%;
+}
+
+.vcol-grid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.vrow {
+  display: flex;
+  flex-direction: row-reverse;
+  border-bottom: 2px solid #CBB9A6;
+  min-height: 0;
+}
+
+.vrow:last-child { border-bottom: none; }
+
+.vcell-shared {
+  width: 100%;
+  background: var(--lemon-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  --han-size: 26px;
+  --zhu-size: 9.5px;
+}
+
+.vcell-example {
+  width: 40%;
+  border-left: 2px solid #CBB9A6;
+  background: #FFFBF4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  --han-size: 25px;
+  --zhu-size: 9.5px;
+}
+
+.vcell-write {
+  width: 60%;
+  position: relative;
+  background: #FFFFFF;
+  touch-action: none;
+}
+
+.vcell-placeholder {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #C7B6A5;
+  pointer-events: none;
+}
+
+.vsheet-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 440px;
+}
+
+.idea-box {
+  background: var(--sky-soft);
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+.idea-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.idea-pill {
+  background: #FFF;
+  border: 2px solid #BFDDF8;
+  border-radius: 12px;
+  padding: 6px 10px;
+  --han-size: 20px;
+  --zhu-size: 8.5px;
+}
+
+/* Module 3: Idioms (WS5 & WS6) */
+.idiom-slots-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px 0 14px;
+}
+
+.idiom-tile {
+  width: 88px;
+  height: 92px;
+  border-radius: 20px;
+  border: 3px solid var(--border);
+  background: #FFFDF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 var(--shadow);
+  position: relative;
+  --han-size: 46px;
+  --zhu-size: 12px;
+}
+
+.idiom-tile.blank {
+  border-style: dashed;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+.idiom-tile.blank.active {
+  border-style: solid;
+  border-color: var(--lemon);
+  background: var(--lemon-soft);
+  box-shadow: 0 0 0 4px rgba(255, 185, 70, 0.35);
+}
+
+.idiom-tile.blank.ok {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.idiom-tile.blank.ng {
+  border-style: solid;
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.idiom-desc-card {
+  background: var(--lemon-soft);
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  --han-size: 25px;
+  --zhu-size: 10px;
+}
+
+.idiom-choice-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding: 12px;
+  border-radius: 22px;
+  border: 3px solid var(--border);
+  background: #FFFFFF;
+  box-shadow: 0 5px 0 var(--shadow);
+  cursor: pointer;
+  --han-size: 32px;
+  --zhu-size: 10.5px;
+}
+
+.idiom-choice-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--shadow); }
+.idiom-choice-card.picked-ok { background: var(--green-soft); border-color: var(--green); }
+.idiom-choice-card.picked-ng { background: var(--rose-soft); border-color: var(--rose); animation: shake 0.32s ease; }
+
+/* Summary / Celebration Overlay */
+.round-summary {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.stamp-circle {
+  width: 116px;
+  height: 116px;
+  border-radius: 99px;
+  border: 5px solid var(--rose);
+  color: var(--rose);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  transform: rotate(-10deg);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 0 0 3px rgba(241,107,122,0.18);
+}
+
+/* Mistake Book List */
+.mistake-list {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  align-content: start;
+  padding: 4px;
+}
+
+.mistake-card {
+  background: #FFFDF8;
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 0 var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mistake-preview {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 57, 49, 0.42);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-box {
+  background: #FFFDF9;
+  border: 3px solid var(--border);
+  border-radius: 24px;
+  padding: 22px 24px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 0 rgba(74,57,49,0.22);
+  text-align: center;
+}
+
+/* Portrait / Smaller iPad Adaptation */
+@media (max-width: 920px) {
+  .workspace { flex-direction: column; }
+  .panel-left { flex: 1; }
+  .panel-right { flex: 1; }
+  .brand-title { font-size: 16px; }
+  .nav-tab { padding: 7px 10px; font-size: 14px; }
+  .hw-box-wrap.tian { width: 200px; height: 200px; }
+  .hw-box-wrap.zhu-pad { width: 150px; height: 200px; }
+  .hw-answer-card { height: 200px; width: 118px; }
+  .hw-trace-char { font-size: 150px; }
+  .mistake-list { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="34" r="24" fill="#FFD37D" stroke="#594638" stroke-width="3.5"/>
+        <path d="M14 22 L12 8 L25 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M50 22 L52 8 L39 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5" stroke-linejoin="round"/>
+        <ellipse cx="32" cy="40" rx="16" ry="12" fill="#FFF8EC"/>
+        <circle cx="23" cy="31" r="3" fill="#4A3931"/>
+        <circle cx="41" cy="31" r="3" fill="#4A3931"/>
+        <ellipse cx="18" cy="37" rx="3.8" ry="2.2" fill="#FF9C91" opacity="0.8"/>
+        <ellipse cx="46" cy="37" rx="3.8" ry="2.2" fill="#FF9C91" opacity="0.8"/>
+        <ellipse cx="32" cy="36" rx="3.5" ry="2.5" fill="#4A3931"/>
+        <path d="M27 42 Q32 47 37 42" fill="none" stroke="#4A3931" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-title">一上國語期末考複習樂園</div>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-mod="ws123">✏️ 國字注音</button>
+      <button class="nav-tab" data-mod="ws4">🧩 照樣寫句</button>
+      <button class="nav-tab" data-mod="ws56">🏮 成語挑戰</button>
+      <button class="nav-tab" data-mod="mistakes">📓 錯題本 <span class="badge-count" id="mistakeBadge">0</span></button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="icon-btn on" id="toggleAuxZhuyin" title="切換非考點文字的輔助注音">注音：開</button>
+      <div class="star-pill">⭐ <span id="starCount">0</span></div>
+      <button class="icon-btn" id="resetAllBtn" title="重置所有進度">重置</button>
+    </div>
+  </header>
+
+  <!-- Dynamic Control Bar -->
+  <div class="ctrlbar" id="ctrlBar"></div>
+
+  <!-- Main Workspace -->
+  <main class="workspace" id="workspace"></main>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box">
+    <div style="font-size:40px;margin-bottom:6px;">🐻</div>
+    <h3 id="modalTitle" style="margin:0 0 8px;font-size:20px;">確定要重置進度嗎？</h3>
+    <p id="modalDesc" style="margin:0 0 18px;font-size:15px;color:#7E6B60;line-height:1.5;">重置後會清空星星、不重複抽題紀錄與錯題本喔！</p>
+    <div style="display:flex;justify-content:center;gap:12px;">
+      <button class="btn" id="modalCancel">先不要</button>
+      <button class="btn btn-rose" id="modalOk">確定重置</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_DATA = {"BASE_ZHUYIN": {"一": "ㄧ", "二": "ㄦˋ", "三": "ㄙㄢ", "四": "ㄙˋ", "五": "ㄨˇ", "六": "ㄌㄧㄡˋ", "七": "ㄑㄧ", "八": "ㄅㄚ", "九": "ㄐㄧㄡˇ", "十": "ㄕˊ", "兩": "ㄌㄧㄤˇ", "百": "ㄅㄞˇ", "千": "ㄑㄧㄢ", "第": "ㄉㄧˋ", "課": "ㄎㄜˋ", "星": "ㄒㄧㄥ", "期": "ㄑㄧˊ", "早": "ㄗㄠˇ", "上": "ㄕㄤˋ", "我": "ㄨㄛˇ", "用": "ㄩㄥˋ", "左": "ㄗㄨㄛˇ", "手": "ㄕㄡˇ", "拍": "ㄆㄞ", "球": "ㄑㄧㄡˊ", "右": "ㄧㄡˋ", "向": "ㄒㄧㄤˋ", "小": "ㄒㄧㄠˇ", "朋": "ㄆㄥˊ", "友": "ㄧㄡˇ", "打": "ㄉㄚˇ", "招": "ㄓㄠ", "呼": "ㄏㄨ", "大": "ㄉㄚˋ", "家": "ㄐㄧㄚ", "起": "ㄑㄧˇ", "玩": "ㄨㄢˊ", "時": "ㄕˊ", "老": "ㄌㄠˇ", "師": "ㄕ", "問": "ㄨㄣˋ", "誰": "ㄕㄟˊ", "是": "ㄕˋ", "今": "ㄐㄧㄣ", "天": "ㄊㄧㄢ", "的": "˙ㄉㄜ", "幫": "ㄅㄤ", "舉": "ㄐㄩˇ", "說": "ㄕㄨㄛ", "想": "ㄒㄧㄤˇ", "當": "ㄉㄤ", "月": "ㄩㄝˋ", "日": "ㄖˋ", "秋": "ㄑㄧㄡ", "高": "ㄍㄠ", "氣": "ㄑㄧˋ", "爽": "ㄕㄨㄤˇ", "和": "ㄏㄢˋ", "哥": "ㄍㄜ", "個": "ㄍㄜˋ", "人": "ㄖㄣˊ", "走": "ㄗㄡˇ", "到": "ㄉㄠˋ", "公": "ㄍㄨㄥ", "園": "ㄩㄢˊ", "樹": "ㄕㄨˋ", "下": "ㄒㄧㄚˋ", "有": "ㄧㄡˇ", "朵": "ㄉㄨㄛˇ", "白": "ㄅㄞˊ", "花": "ㄏㄨㄚ", "弟": "ㄉㄧˋ", "也": "ㄧㄝˇ", "發": "ㄈㄚ", "現": "ㄒㄧㄢˋ", "了": "˙ㄌㄜ", "許": "ㄒㄩˇ", "多": "ㄉㄨㄛ", "蟲": "ㄔㄨㄥˊ", "們": "˙ㄇㄣ", "池": "ㄔˊ", "塘": "ㄊㄤˊ", "邊": "ㄅㄧㄢ", "看": "ㄎㄢˋ", "見": "ㄐㄧㄢˋ", "隻": "ㄓ", "青": "ㄑㄧㄥ", "蛙": "ㄨㄚ", "從": "ㄘㄨㄥˊ", "水": "ㄕㄨㄟˇ", "裡": "ㄌㄧˇ", "跳": "ㄊㄧㄠˋ", "出": "ㄔㄨ", "來": "ㄌㄞˊ", "岸": "ㄢˋ", "紅": "ㄏㄨㄥˊ", "色": "ㄙㄜˋ", "草": "ㄘㄠˇ", "長": "ㄓㄤˇ", "子": "ㄗˇ", "媽": "ㄇㄚ", "帶": "ㄉㄞˋ", "他": "ㄊㄚ", "找": "ㄓㄠˇ", "晚": "ㄨㄢˇ", "書": "ㄕㄨ", "包": "ㄅㄠ", "拿": "ㄋㄚˊ", "本": "ㄅㄣˇ", "故": "ㄍㄨˋ", "事": "ㄕˋ", "好": "ㄏㄠˇ", "奇": "ㄑㄧˊ", "這": "ㄓㄜˋ", "什": "ㄕㄣˊ", "麼": "˙ㄇㄜ", "那": "ㄋㄚˋ", "彩": "ㄘㄞˇ", "筆": "ㄅㄧˇ", "把": "ㄅㄚˇ", "枝": "ㄓ", "分": "ㄈㄣ", "成": "ㄔㄥˊ", "份": "ㄈㄣˋ", "每": "ㄇㄟˇ", "爸": "ㄅㄚˋ", "拉": "ㄌㄚ", "著": "˙ㄓㄜ", "去": "ㄑㄩˋ", "山": "ㄕㄢ", "海": "ㄏㄞˇ", "比": "ㄅㄧˇ", "先": "ㄒㄧㄢ", "石": "ㄕˊ", "頭": "ㄊㄡˊ", "中": "ㄓㄨㄥ", "王": "ㄨㄤˊ", "城": "ㄔㄥˊ", "堡": "ㄅㄠˇ", "主": "ㄓㄨˇ", "你": "ㄋㄧˇ", "喜": "ㄒㄧˇ", "歡": "ㄏㄨㄢ", "同": "ㄊㄨㄥˊ", "學": "ㄒㄩㄝˊ", "再": "ㄗㄞˋ", "轉": "ㄓㄨㄢˇ", "都": "ㄉㄡ", "很": "ㄏㄣˇ", "開": "ㄎㄞ", "心": "ㄒㄧㄣ", "推": "ㄊㄨㄟ", "門": "ㄇㄣˊ", "狗": "ㄍㄡˇ", "正": "ㄓㄥˋ", "低": "ㄉㄧ", "東": "ㄉㄨㄥ", "西": "ㄒㄧ", "路": "ㄌㄨˋ", "旁": "ㄆㄤˊ", "妹": "ㄇㄟˋ", "坐": "ㄗㄨㄛˋ", "在": "ㄗㄞˋ", "外": "ㄨㄞˋ", "面": "ㄇㄧㄢˋ", "不": "ㄅㄨˋ", "可": "ㄎㄜˇ", "以": "ㄧˇ", "跑": "ㄆㄠˇ", "馬": "ㄇㄚˇ", "顆": "ㄎㄜ", "合": "ㄏㄜˊ", "啊": "ㄚ", "又": "ㄧㄡˋ", "蝴": "ㄏㄨˊ", "蝶": "ㄉㄧㄝˊ", "真": "ㄓㄣ", "漂": "ㄆㄧㄠˋ", "亮": "ㄌㄧㄤˋ", "蜜": "ㄇㄧˋ", "蜂": "ㄈㄥ", "表": "ㄅㄧㄠˇ", "姐": "ㄐㄧㄝˇ", "切": "ㄑㄧㄝ", "蛋": "ㄉㄢˋ", "糕": "ㄍㄠ", "桌": "ㄓㄨㄛ", "雨": "ㄩˇ", "傘": "ㄙㄢˇ", "櫃": "ㄍㄨㄟˋ", "虹": "ㄏㄨㄥˊ", "雲": "ㄩㄣˊ", "貓": "ㄇㄠ", "咪": "ㄇㄧ", "兔": "ㄊㄨˋ", "魚": "ㄩˊ", "鳥": "ㄋㄧㄠˇ", "甜": "ㄊㄧㄢˊ", "香": "ㄒㄧㄤ", "愛": "ㄞˋ", "乾": "ㄍㄢ", "淨": "ㄐㄧㄥˋ", "溫": "ㄨㄣ", "暖": "ㄋㄨㄢˇ", "新": "ㄒㄧㄣ", "鮮": "ㄒㄧㄢ", "條": "ㄊㄧㄠˊ", "架": "ㄐㄧㄚˋ", "飛": "ㄈㄟ", "機": "ㄐㄧ", "蘋": "ㄆㄧㄥˊ", "果": "ㄍㄨㄛˇ", "太": "ㄊㄞˋ", "陽": "ㄧㄤˊ", "莓": "ㄇㄟˊ", "爺": "ㄧㄝˊ", "奶": "ㄋㄞˇ", "畫": "ㄏㄨㄚˋ", "圖": "ㄊㄨˊ", "吃": "ㄔ", "唱": "ㄔㄤˋ", "歌": "ㄍㄜ", "踢": "ㄊㄧ", "足": "ㄗㄨˊ", "積": "ㄐㄧ", "木": "ㄇㄨˋ", "疊": "ㄉㄧㄝˊ", "折": "ㄓㄜˊ", "紙": "ㄓˇ", "散": "ㄙㄢˋ", "步": "ㄅㄨˋ", "洗": "ㄒㄧˇ", "碗": "ㄨㄢˇ", "椅": "ㄧˇ", "床": "ㄔㄨㄤˊ", "箱": "ㄒㄧㄤ", "盒": "ㄏㄜˊ", "鉛": "ㄑㄧㄢ", "帽": "ㄇㄠˋ", "鞋": "ㄒㄧㄝˊ", "壺": "ㄏㄨˊ", "具": "ㄐㄩˋ", "洋": "ㄧㄤˊ", "娃": "ㄨㄚˊ", "袋": "ㄉㄞˋ", "前": "ㄑㄧㄢˊ", "後": "ㄏㄡˋ", "內": "ㄋㄟˋ", "房": "ㄈㄤˊ", "間": "ㄐㄧㄢ", "客": "ㄎㄜˋ", "廳": "ㄊㄧㄥ", "廚": "ㄔㄨˊ", "教": "ㄐㄧㄠˋ", "室": "ㄕˋ", "車": "ㄔㄜ", "腳": "ㄐㄧㄠˇ", "踏": "ㄊㄚˋ", "衣": "ㄧ", "服": "ㄈㄨˊ", "文": "ㄨㄣˊ", "尺": "ㄔˇ", "橡": "ㄒㄧㄤˋ", "皮": "ㄆㄧˊ", "擦": "ㄘㄚ", "舞": "ㄨˇ", "蹈": "ㄉㄠˋ", "力": "ㄌㄧˋ", "爭": "ㄓㄥ", "游": "ㄧㄡˊ", "口": "ㄎㄡˇ", "非": "ㄈㄟ", "此": "ㄘˇ", "無": "ㄨˊ", "私": "ㄙ", "全": "ㄑㄩㄢˊ", "其": "ㄑㄧˊ", "美": "ㄇㄟˇ", "眉": "ㄇㄟˊ", "眼": "ㄧㄢˇ", "笑": "ㄒㄧㄠˋ", "班": "ㄅㄢ", "弄": "ㄋㄨㄥˋ", "斧": "ㄈㄨˇ", "異": "ㄧˋ", "黑": "ㄏㄟ", "明": "ㄇㄧㄥˊ", "興": "ㄒㄧㄥˋ", "得": "˙ㄉㄜ", "動": "ㄉㄨㄥˋ", "努": "ㄋㄨˇ", "習": "ㄒㄧˊ", "求": "ㄑㄧㄡˊ", "取": "ㄑㄩˇ", "進": "ㄐㄧㄣˋ", "嘴": "ㄗㄨㄟˇ", "巴": "ㄅㄚ", "樣": "ㄧㄤˋ", "做": "ㄗㄨㄛˋ", "必": "ㄅㄧˋ", "要": "ㄧㄠˋ", "餘": "ㄩˊ", "情": "ㄑㄧㄥˊ", "形": "ㄒㄧㄥˊ", "容": "ㄖㄨㄥˊ", "常": "ㄔㄤˊ", "聚": "ㄐㄩˋ", "集": "ㄐㄧˊ", "熱": "ㄖㄜˋ", "鬧": "ㄋㄠˋ", "平": "ㄆㄧㄥˊ", "偏": "ㄆㄧㄢ", "讓": "ㄖㄤˋ", "雙": "ㄕㄨㄤ", "方": "ㄈㄤ", "能": "ㄋㄥˊ", "滿": "ㄇㄢˇ", "意": "ㄧˋ", "結": "ㄐㄧㄝˊ", "專": "ㄓㄨㄢ", "賣": "ㄇㄞˋ", "自": "ㄗˋ", "己": "ㄐㄧˇ", "領": "ㄌㄧㄥˇ", "部": "ㄅㄨˋ", "只": "ㄓˇ", "點": "ㄉㄧㄢˇ", "區": "ㄑㄩ", "別": "ㄅㄧㄝˊ", "清": "ㄑㄧㄥ", "楚": "ㄔㄨˇ", "喻": "ㄩˋ", "辨": "ㄅㄧㄢˋ", "善": "ㄕㄢˋ", "惡": "ㄜˋ", "匆": "ㄘㄨㄥ", "忙": "ㄇㄤˊ", "地": "˙ㄉㄜ", "觀": "ㄍㄨㄢ", "沒": "ㄇㄟˊ", "仔": "ㄗˇ", "細": "ㄒㄧˋ", "解": "ㄐㄧㄝˇ", "聽": "ㄊㄧㄥ", "賽": "ㄙㄞˋ", "名": "ㄇㄧㄥˊ", "安": "ㄢ", "哪": "ㄋㄚˇ", "語": "ㄩˇ", "假": "ㄐㄧㄚˋ", "晴": "ㄑㄧㄥˊ", "物": "ㄨˋ", "入": "ㄖㄨˋ", "處": "ㄔㄨˋ", "排": "ㄆㄞˊ", "隊": "ㄉㄨㄟˋ", "伍": "ㄨˇ", "遊": "ㄧㄡˊ", "還": "ㄏㄞˊ", "才": "ㄘㄞˊ", "會": "ㄏㄨㄟˋ", "撞": "ㄓㄨㄤˋ", "景": "ㄐㄧㄥˇ", "宇": "ㄩˇ", "次": "ㄘˋ", "考": "ㄎㄠˇ", "理": "ㄌㄧˇ", "放": "ㄈㄤˋ", "棄": "ㄑㄧˋ", "認": "ㄖㄣˋ", "練": "ㄌㄧㄢˋ", "希": "ㄒㄧ", "望": "ㄨㄤˋ", "更": "ㄍㄥˋ", "卻": "ㄑㄩㄝˋ", "對": "ㄉㄨㄟˋ", "已": "ㄧˇ", "經": "ㄐㄧㄥ", "碰": "ㄆㄥˋ", "任": "ㄖㄣˋ", "何": "ㄏㄜˊ", "法": "ㄈㄚˇ", "傑": "ㄐㄧㄝˊ", "擔": "ㄉㄢ", "戲": "ㄒㄧˋ", "裁": "ㄘㄞˊ", "判": "ㄆㄢˋ", "即": "ㄐㄧˊ", "使": "ㄕˇ", "犯": "ㄈㄢˋ", "規": "ㄍㄨㄟ", "照": "ㄓㄠˋ", "則": "ㄗㄜˊ", "收": "ㄕㄡ", "待": "ㄉㄞˋ", "久": "ㄐㄧㄡˇ", "生": "ㄕㄥ", "禮": "ㄌㄧˇ", "睛": "ㄐㄧㄥ", "彎": "ㄨㄢ", "臉": "ㄌㄧㄢˇ", "露": "ㄌㄨˋ", "厲": "ㄌㄧˋ", "害": "ㄏㄞˋ", "錯": "ㄘㄨㄛˋ", "指": "ㄓˇ", "華": "ㄏㄨㄚˊ", "知": "ㄓ", "道": "ㄉㄠˋ", "參": "ㄘㄢ", "術": "ㄕㄨˋ", "館": "ㄍㄨㄢˇ", "過": "ㄍㄨㄛˋ", "幅": "ㄈㄨˊ", "停": "ㄊㄧㄥˊ", "欣": "ㄒㄧㄣ", "賞": "ㄕㄤˇ", "字": "ㄗˋ", "注": "ㄓㄨˋ", "音": "ㄧㄣ", "題": "ㄊㄧˊ", "格": "ㄍㄜˊ", "句": "ㄐㄩˋ", "典": "ㄉㄧㄢˇ", "示": "ㄕˋ", "範": "ㄈㄢˋ", "誤": "ㄨˋ", "完": "ㄨㄢˊ", "相": "ㄒㄧㄤ", "活": "ㄏㄨㄛˊ", "潑": "ㄆㄛ", "麗": "ㄌㄧˋ", "片": "ㄆㄧㄢˋ", "葉": "ㄧㄝˋ", "兒": "ㄦˊ", "摺": "ㄓㄜˊ", "餅": "ㄅㄧㄥˇ", "餐": "ㄘㄢ", "顏": "ㄧㄢˊ", "例": "ㄌㄧˋ"}, "CHAR_DISTRACTORS": {"手": ["毛", "牛", "午", "羊"], "右": ["左", "石", "古", "后"], "向": ["回", "同", "問", "白"], "朋": ["明", "月", "用", "林"], "一": ["二", "十", "三", "工"], "起": ["走", "超", "趕", "足"], "玩": ["元", "完", "王", "球"], "課": ["果", "話", "說", "棵"], "誰": ["說", "話", "堆", "推"], "是": ["足", "走", "早", "時"], "的": ["白", "勺", "約", "伯"], "我": ["找", "成", "家", "鵝"], "九": ["力", "几", "刀", "七"], "七": ["十", "九", "切", "土"], "秋": ["和", "火", "禾", "伙"], "兩": ["雨", "西", "面", "滿"], "走": ["足", "起", "去", "土"], "到": ["倒", "致", "室", "道"], "下": ["上", "不", "卡", "卜"], "朵": ["木", "果", "米", "幾"], "也": ["他", "她", "地", "池"], "多": ["夕", "名", "外", "少"], "紅": ["江", "工", "缸", "綠"], "花": ["草", "化", "茶", "芽"], "長": ["張", "帳", "辰", "衣"], "個": ["人", "固", "做", "住"], "子": ["了", "字", "好", "仔"], "帶": ["常", "幫", "席", "布"], "裡": ["理", "果", "重", "黑"], "找": ["我", "拍", "拉", "打"], "蛙": ["娃", "桂", "街", "蟲"], "晚": ["早", "免", "兔", "映"], "從": ["人", "眾", "走", "徒"], "好": ["子", "女", "如", "媽"], "這": ["邊", "進", "文", "近"], "麼": ["廣", "麻", "鹿", "魔"], "那": ["哪", "都", "邦", "郡"], "分": ["公", "八", "刀", "份"], "拉": ["拍", "找", "打", "立"], "山": ["出", "田", "石", "小"], "海": ["每", "梅", "河", "洋"], "比": ["北", "此", "化", "七"], "頭": ["豆", "頁", "買", "頸"], "主": ["王", "玉", "住", "注"], "什": ["十", "仁", "化", "他"], "和": ["秋", "禾", "口", "知"], "看": ["著", "目", "手", "見"], "拍": ["拉", "白", "怕", "打"], "開": ["門", "關", "問", "井"], "早": ["晚", "草", "星", "日"], "門": ["問", "開", "閃", "間"], "路": ["各", "客", "跑", "足"], "五": ["王", "正", "玉", "四"], "高": ["亮", "京", "享", "亭"], "青": ["清", "請", "情", "晴"], "說": ["話", "誰", "請", "課"], "們": ["門", "問", "閃", "人"], "在": ["左", "右", "存", "土"], "不": ["下", "木", "本", "平"], "十": ["七", "土", "千", "干"], "又": ["叉", "友", "文", "反"], "上": ["下", "止", "土", "工"], "口": ["日", "回", "田", "目"], "大": ["太", "天", "夫", "木"], "同": ["向", "回", "問", "周"], "白": ["百", "自", "日", "拍"]}, "ZHUYIN_DISTRACTORS": {"ㄕㄡˇ": ["ㄙㄡˇ", "ㄕㄡˋ", "ㄕㄨˇ"], "ㄧㄡˋ": ["ㄧㄡˇ", "ㄧㄡˊ", "ㄩˋ"], "ㄒㄧㄤˋ": ["ㄒㄧㄢˋ", "ㄒㄧㄤˇ", "ㄑㄧㄤˋ"], "ㄆㄥˊ": ["ㄆㄣˊ", "ㄅㄥˊ", "ㄆㄥˇ"], "ㄧˋ": ["ㄧ", "ㄧˊ", "ㄧˇ"], "ㄑㄧˇ": ["ㄑㄧ", "ㄑㄧˋ", "ㄐㄧˇ"], "ㄨㄢˊ": ["ㄨㄤˊ", "ㄨㄢˇ", "ㄨㄢˋ"], "ㄎㄜˋ": ["ㄍㄜˋ", "ㄎㄜˇ", "ㄎㄨㄛˋ"], "ㄕㄟˊ": ["ㄙㄟˊ", "ㄕㄨㄟˇ", "ㄕㄟˇ"], "ㄕˋ": ["ㄙˋ", "ㄕˇ", "ㄕ"], "˙ㄉㄜ": ["ㄉㄜˊ", "ㄉㄜˋ", "˙ㄊㄜ"], "ㄨㄛˇ": ["ㄨㄛˋ", "ㄨㄛˊ", "ㄛˇ"], "ㄐㄧㄡˇ": ["ㄐㄧㄡˋ", "ㄑㄧㄡˇ", "ㄐㄧㄡ"], "ㄑㄧ": ["ㄑㄧˊ", "ㄑㄧˇ", "ㄐㄧ"], "ㄑㄧㄡ": ["ㄑㄧㄡˇ", "ㄐㄧㄡ", "ㄑㄧㄡˊ"], "ㄌㄧㄤˇ": ["ㄌㄧㄢˇ", "ㄋㄧㄤˇ", "ㄌㄧㄤˋ"], "ㄗㄡˇ": ["ㄓㄡˇ", "ㄗㄡˋ", "ㄘㄡˇ"], "ㄉㄠˋ": ["ㄉㄠˇ", "ㄊㄠˋ", "ㄉㄡˋ"], "ㄒㄧㄚˋ": ["ㄒㄧㄚˇ", "ㄒㄧㄚˊ", "ㄐㄧㄚˋ"], "ㄉㄨㄛˇ": ["ㄉㄨㄛ", "ㄉㄨㄛˋ", "ㄊㄨㄛˇ"], "ㄧㄝˇ": ["ㄧㄝˋ", "ㄧㄝˊ", "ㄧㄚˇ"], "ㄉㄨㄛ": ["ㄉㄨㄛˇ", "ㄉㄨㄛˋ", "ㄊㄨㄛ"], "ㄏㄨㄥˊ": ["ㄏㄨㄣˊ", "ㄏㄨㄥˇ", "ㄈㄥˊ"], "ㄏㄨㄚ": ["ㄏㄨㄚˊ", "ㄏㄨㄚˋ", "ㄎㄨㄚ"], "ㄓㄤˇ": ["ㄗㄤˇ", "ㄔㄤˊ", "ㄓㄢˇ"], "ㄍㄜˋ": ["ㄎㄜˋ", "ㄍㄜˇ", "˙ㄍㄜ"], "˙ㄗ": ["ㄗˇ", "˙ㄓ", "ㄗˋ"], "ㄉㄞˋ": ["ㄊㄞˋ", "ㄉㄞˇ", "ㄉㄠˋ"], "ㄌㄧˇ": ["ㄋㄧˇ", "ㄌㄧˋ", "ㄌㄧˊ"], "ㄓㄠˇ": ["ㄗㄠˇ", "ㄓㄠˋ", "ㄔㄠˇ"], "ㄨㄚ": ["ㄨㄚˊ", "ㄨㄚˇ", "ㄨㄛ"], "ㄨㄢˇ": ["ㄨㄢˊ", "ㄨㄤˇ", "ㄨㄢˋ"], "ㄘㄨㄥˊ": ["ㄔㄨㄥˊ", "ㄘㄨㄥ", "ㄗㄨㄥˊ"], "ㄏㄠˋ": ["ㄏㄠˇ", "ㄏㄠˊ", "ㄏㄡˋ"], "ㄓㄜˋ": ["ㄗㄜˋ", "ㄓㄜˇ", "ㄓㄜˊ"], "˙ㄇㄜ": ["ㄇㄜˊ", "ㄇㄛˊ", "˙ㄇㄣ"], "ㄋㄚˋ": ["ㄌㄚˋ", "ㄋㄚˇ", "ㄋㄚˊ"], "ㄈㄣ": ["ㄈㄥ", "ㄈㄣˋ", "ㄈㄣˇ"], "ㄌㄚ": ["ㄋㄚ", "ㄌㄚˋ", "ㄌㄚˇ"], "ㄕㄢ": ["ㄙㄢ", "ㄕㄤ", "ㄕㄢˇ"], "ㄏㄞˇ": ["ㄏㄞˋ", "ㄏㄞˊ", "ㄎㄞˇ"], "ㄅㄧˇ": ["ㄆㄧˇ", "ㄅㄧˋ", "ㄅㄧˊ"], "˙ㄊㄡ": ["ㄊㄡˊ", "ㄉㄡˊ", "˙ㄉㄡ"], "ㄓㄨˇ": ["ㄗㄨˇ", "ㄓㄨˋ", "ㄔㄨˇ"], "ㄕㄣˊ": ["ㄕㄥˊ", "ㄙㄣˊ", "ㄕㄣˇ"], "ㄏㄢˋ": ["ㄏㄜˊ", "ㄏㄤˋ", "ㄏㄢˇ"], "ㄎㄢˋ": ["ㄎㄢˇ", "ㄍㄢˋ", "ㄎㄤˋ"], "ㄆㄞ": ["ㄅㄞ", "ㄆㄞˊ", "ㄆㄞˋ"], "ㄎㄞ": ["ㄍㄞ", "ㄎㄞˇ", "ㄎㄞˋ"], "ㄗㄠˇ": ["ㄓㄠˇ", "ㄗㄠˋ", "ㄘㄠˇ"], "ㄇㄣˊ": ["ㄇㄥˊ", "ㄇㄣˇ", "ㄇㄣˋ"], "ㄊㄡˊ": ["ㄉㄡˊ", "ㄊㄡˇ", "˙ㄊㄡ"], "ㄌㄨˋ": ["ㄋㄨˋ", "ㄌㄨˇ", "ㄌㄩˋ"], "ㄨˇ": ["ㄨˋ", "ㄨˊ", "ㄩˇ"], "ㄍㄠ": ["ㄎㄠ", "ㄍㄠˇ", "ㄍㄠˋ"], "ㄑㄧㄥ": ["ㄑㄧㄣ", "ㄐㄧㄥ", "ㄑㄧㄥˊ"], "ㄕㄨㄛ": ["ㄙㄨㄛ", "ㄕㄨㄛˇ", "ㄕㄡ"], "˙ㄇㄣ": ["ㄇㄣˊ", "˙ㄇㄥ", "ㄇㄣˇ"], "ㄗㄞˋ": ["ㄓㄞˋ", "ㄗㄞˇ", "ㄘㄞˋ"], "ㄅㄨˋ": ["ㄆㄨˋ", "ㄅㄨˇ", "ㄅㄨˊ"], "ㄕˊ": ["ㄙˊ", "ㄕˇ", "ㄕˋ"]}, "WS123": [{"id": "w1q1", "sheet": 1, "qnum": 1, "parts": ["星期二早上，我用左", {"b": "手", "z": "ㄕㄡˇ", "orig": "char"}, "拍球，", {"b": "右", "z": "ㄧㄡˋ", "orig": "char"}, "手", {"b": "向", "z": "ㄒㄧㄤˋ", "orig": "char"}, "小", {"b": "朋", "z": "ㄆㄥˊ", "orig": "char"}, "友打招呼，大家", {"b": "一", "z": "ㄧˋ", "orig": "char"}, {"b": "起", "z": "ㄑㄧˇ", "orig": "char"}, {"b": "玩", "z": "ㄨㄢˊ", "orig": "char"}, "。"]}, {"id": "w1q2", "sheet": 1, "qnum": 2, "parts": ["上", {"b": "課", "z": "ㄎㄜˋ", "orig": "char"}, "時，老師問：「", {"b": "誰", "z": "ㄕㄟˊ", "orig": "char"}, {"b": "是", "z": "ㄕˋ", "orig": "char"}, "今天", {"b": "的", "z": "˙ㄉㄜ", "orig": "char"}, "小幫手？」我舉手說：「", {"b": "我", "z": "ㄨㄛˇ", "orig": "char"}, "想當小幫手。」"]}, {"id": "w1q3", "sheet": 1, "qnum": 3, "parts": [{"b": "九", "z": "ㄐㄧㄡˇ", "orig": "char"}, "月", {"b": "七", "z": "ㄑㄧ", "orig": "char"}, "日，", {"b": "秋", "z": "ㄑㄧㄡ", "orig": "char"}, "高氣爽，我和哥哥[˙ㄍㄜ]", {"b": "兩", "z": "ㄌㄧㄤˇ", "orig": "char"}, "個人一[ㄧˋ]起", {"b": "走", "z": "ㄗㄡˇ", "orig": "char"}, {"b": "到", "z": "ㄉㄠˋ", "orig": "char"}, "公園。"]}, {"id": "w1q4", "sheet": 1, "qnum": 4, "parts": ["大樹", {"b": "下", "z": "ㄒㄧㄚˋ", "orig": "char"}, "有一[ㄧˋ]", {"b": "朵", "z": "ㄉㄨㄛˇ", "orig": "char"}, "小白花，弟弟[˙ㄉㄧ]", {"b": "也", "z": "ㄧㄝˇ", "orig": "char"}, "發現了許", {"b": "多", "z": "ㄉㄨㄛ", "orig": "char"}, "小蟲。"]}, {"id": "w1q5", "sheet": 1, "qnum": 5, "parts": ["我們走到池塘邊，看見一[ㄧˋ]隻青蛙從水裡跳出來，岸邊有", {"b": "紅", "z": "ㄏㄨㄥˊ", "orig": "char"}, "色的", {"b": "花", "z": "ㄏㄨㄚ", "orig": "zhuyin"}, "，小草也", {"b": "長", "z": "ㄓㄤˇ", "orig": "zhuyin"}, "高了。"]}, {"id": "w2q1", "sheet": 2, "qnum": 1, "parts": ["弟弟[˙ㄉㄧ]的", {"b": "個", "z": "ㄍㄜˋ", "orig": "char"}, {"b": "子", "z": "˙ㄗ", "orig": "char"}, "小，媽媽[˙ㄇㄚ]", {"b": "帶", "z": "ㄉㄞˋ", "orig": "char"}, "他從家", {"b": "裡", "z": "ㄌㄧˇ", "orig": "char"}, "出來，到公園", {"b": "找", "z": "ㄓㄠˇ", "orig": "char"}, "青", {"b": "蛙", "z": "ㄨㄚ", "orig": "char"}, "。"]}, {"id": "w2q2", "sheet": 2, "qnum": 2, "parts": [{"b": "晚", "z": "ㄨㄢˇ", "orig": "char"}, "上，哥哥[˙ㄍㄜ]", {"b": "從", "z": "ㄘㄨㄥˊ", "orig": "char"}, "書包裡拿出一[ㄧˋ]本故事書，我", {"b": "好", "z": "ㄏㄠˋ", "orig": "zhuyin"}, "奇的問：「", {"b": "這", "z": "ㄓㄜˋ", "orig": "char"}, {"b": "是", "z": "ㄕˋ", "orig": "char"}, "什", {"b": "麼", "z": "˙ㄇㄜ", "orig": "char"}, "故事？」"]}, {"id": "w2q3", "sheet": 2, "qnum": 3, "parts": [{"b": "那", "z": "ㄋㄚˋ", "orig": "char"}, "是我", {"b": "的", "z": "˙ㄉㄜ", "orig": "char"}, "彩色筆，他把六枝筆", {"b": "分", "z": "ㄈㄣ", "orig": "char"}, "成兩份，每", {"b": "個", "z": "ㄍㄜˋ", "orig": "char"}, "人拿到三枝。"]}, {"id": "w2q4", "sheet": 2, "qnum": 4, "parts": ["爸爸[˙ㄅㄚ]", {"b": "拉", "z": "ㄌㄚ", "orig": "char"}, "著我的手，帶我去看高", {"b": "山", "z": "ㄕㄢ", "orig": "char"}, "和大", {"b": "海", "z": "ㄏㄞˇ", "orig": "char"}, "。到了海邊，我們", {"b": "比", "z": "ㄅㄧˇ", "orig": "char"}, "誰先找到白色的石", {"b": "頭", "z": "˙ㄊㄡ", "orig": "zhuyin"}, "。"]}, {"id": "w2q5", "sheet": 2, "qnum": 5, "parts": ["故事中的小王子是城堡的", {"b": "主", "z": "ㄓㄨˇ", "orig": "zhuyin"}, "人。他問我：「你喜歡", {"b": "什", "z": "ㄕㄣˊ", "orig": "zhuyin"}, "麼？」我說：「我想", {"b": "和", "z": "ㄏㄢˋ", "orig": "zhuyin"}, "你一[ㄧˋ]起", {"b": "看", "z": "ㄎㄢˋ", "orig": "zhuyin"}, "書。」"]}, {"id": "w3q1", "sheet": 3, "qnum": 1, "parts": ["同學們", {"b": "拍", "z": "ㄆㄞ", "orig": "char"}, "了", {"b": "九", "z": "ㄐㄧㄡˇ", "orig": "char"}, "下手，再", {"b": "向", "z": "ㄒㄧㄤˋ", "orig": "char"}, "右轉，大家都很", {"b": "開", "z": "ㄎㄞ", "orig": "char"}, "心。"]}, {"id": "w3q2", "sheet": 3, "qnum": 2, "parts": [{"b": "早", "z": "ㄗㄠˇ", "orig": "char"}, "上，我推開", {"b": "門", "z": "ㄇㄣˊ", "orig": "char"}, "，看見", {"b": "那", "z": "ㄋㄚˋ", "orig": "char"}, "隻小狗正低著", {"b": "頭", "z": "ㄊㄡˊ", "orig": "char"}, "找東西。"]}, {"id": "w3q3", "sheet": 3, "qnum": 3, "parts": ["小", {"b": "路", "z": "ㄌㄨˋ", "orig": "char"}, "旁有八朵紅", {"b": "花", "z": "ㄏㄨㄚ", "orig": "char"}, "和", {"b": "五", "z": "ㄨˇ", "orig": "char"}, {"b": "朵", "z": "ㄉㄨㄛˇ", "orig": "char"}, "白花，妹妹[˙ㄇㄟ]坐在", {"b": "秋", "z": "ㄑㄧㄡ", "orig": "char"}, "千上，看見高", {"b": "高", "z": "ㄍㄠ", "orig": "char"}, {"b": "的", "z": "˙ㄉㄜ", "orig": "char"}, "樹下有一[ㄧˋ]隻", {"b": "青", "z": "ㄑㄧㄥ", "orig": "char"}, "蛙。"]}, {"id": "w3q4", "sheet": 3, "qnum": 4, "parts": ["媽媽[˙ㄇㄚ]", {"b": "說", "z": "ㄕㄨㄛ", "orig": "char"}, "：「小朋友", {"b": "們", "z": "˙ㄇㄣ", "orig": "char"}, "，你們可以", {"b": "在", "z": "ㄗㄞˋ", "orig": "char"}, "外面玩，", {"b": "不", "z": "ㄅㄨˋ", "orig": "char"}, "可以跑到馬路上。」"]}, {"id": "w3q5", "sheet": 3, "qnum": 5, "parts": ["我有四顆", {"b": "紅", "z": "ㄏㄨㄥˊ", "orig": "char"}, "球，弟弟[˙ㄉㄧ]有六顆白球，合起來是", {"b": "十", "z": "ㄕˊ", "orig": "char"}, "顆球。媽媽[˙ㄇㄚ]說：「啊！球都找", {"b": "到", "z": "ㄉㄠˋ", "orig": "zhuyin"}, "了，我們", {"b": "又", "z": "ㄧㄡˋ", "orig": "zhuyin"}, "可以一[ㄧˋ]", {"b": "起", "z": "ㄑㄧˇ", "orig": "zhuyin"}, "玩了！」"]}], "WS4": [{"id": "p1", "num": 1, "title": "（什麼）真（怎麼樣）。", "example": "蝴蝶真漂亮。", "verticalCells": [{"type": "slot", "example": "蝴蝶", "label": "人／動植物／物品", "flex": 2.5}, {"type": "fixed", "text": "真", "flex": 1.1}, {"type": "slot", "example": "漂亮", "label": "形容詞（怎麼樣）", "flex": 2.5}, {"type": "punct", "text": "。", "flex": 0.65}], "slots": [{"type": "slot", "id": "s1", "label": "誰／什麼", "example": "蝴蝶"}, {"type": "fixed", "text": "真"}, {"type": "slot", "id": "s2", "label": "怎麼樣", "example": "漂亮"}, {"type": "fixed", "text": "。"}], "bricks": {"s1": [{"text": "小狗", "tags": ["cute"]}, {"text": "彩虹", "tags": ["pretty"]}, {"text": "蛋糕", "tags": ["yummy"]}, {"text": "小白花", "tags": ["pretty"]}, {"text": "小貓咪", "tags": ["cute"]}, {"text": "蘋果", "tags": ["yummy"]}, {"text": "教室", "tags": ["clean"]}, {"text": "太陽", "tags": ["warm"]}], "s2": [{"text": "可愛", "match": ["cute"]}, {"text": "美麗", "match": ["pretty"]}, {"text": "好吃", "match": ["yummy"]}, {"text": "香甜", "match": ["yummy"]}, {"text": "乾淨", "match": ["clean"]}, {"text": "溫暖", "match": ["warm"]}, {"text": "明亮", "match": ["clean", "pretty", "warm"]}, {"text": "活潑", "match": ["cute"]}]}, "ideas": ["彩虹真美麗。", "小狗真可愛。", "蛋糕真好吃。", "太陽真溫暖。"]}, {"id": "p2", "num": 2, "title": "一（量詞）又一（量詞）的（名詞）。", "example": "一[ㄧˋ]隻又一[ㄧˋ]隻的蜜蜂。", "verticalCells": [{"type": "fixed", "text": "一", "flex": 0.9}, {"type": "slot", "example": "隻", "label": "量詞", "flex": 1.35}, {"type": "fixed", "text": "又一", "flex": 1.25}, {"type": "slot", "example": "隻", "label": "同量詞", "flex": 1.35}, {"type": "fixed", "text": "的", "flex": 0.9}, {"type": "slot", "example": "蜜蜂", "label": "名詞", "flex": 2.0}, {"type": "punct", "text": "。", "flex": 0.65}], "slots": [{"type": "fixed", "text": "一"}, {"type": "slot", "id": "m1", "label": "量詞", "example": "隻"}, {"type": "fixed", "text": "又一"}, {"type": "slot", "id": "m2", "label": "同量詞", "example": "隻", "mirror": "m1"}, {"type": "fixed", "text": "的"}, {"type": "slot", "id": "n1", "label": "名詞", "example": "蜜蜂"}, {"type": "fixed", "text": "。"}], "bricks": {"m1": [{"text": "朵", "tags": ["duo"]}, {"text": "隻", "tags": ["zhi"]}, {"text": "顆", "tags": ["ke"]}, {"text": "條", "tags": ["tiao"]}, {"text": "本", "tags": ["ben"]}, {"text": "片", "tags": ["pian"]}], "n1": [{"text": "白雲", "match": ["duo"]}, {"text": "小白花", "match": ["duo"]}, {"text": "小鳥", "match": ["zhi"]}, {"text": "蝴蝶", "match": ["zhi"]}, {"text": "星星", "match": ["ke"]}, {"text": "蘋果", "match": ["ke"]}, {"text": "小魚", "match": ["tiao"]}, {"text": "故事書", "match": ["ben"]}, {"text": "樹葉", "match": ["pian"]}]}, "ideas": ["一[ㄧˋ]朵又一[ㄧˋ]朵的白雲。", "一[ㄧˋ]顆又一[ㄧˋ]顆的星星。", "一[ㄧˋ]條又一[ㄧˋ]條的小魚。", "一[ㄧˋ]片又一[ㄧˋ]片的樹葉。"]}, {"id": "p3", "num": 3, "title": "（誰）和（誰）一起（做什麼事）。", "example": "媽媽[˙ㄇㄚ]和表姐一[ㄧˋ]起切蛋糕。", "verticalCells": [{"type": "slot", "example": "媽媽[˙ㄇㄚ]", "label": "人物 A", "flex": 1.7}, {"type": "fixed", "text": "和", "flex": 0.9}, {"type": "slot", "example": "表姐", "label": "人物 B", "flex": 1.7}, {"type": "fixed", "text": "一[ㄧˋ]起", "flex": 1.2}, {"type": "slot", "example": "切", "label": "動作", "flex": 1.25}, {"type": "slot", "example": "蛋糕", "label": "事物", "flex": 1.7}, {"type": "punct", "text": "。", "flex": 0.6}], "slots": [{"type": "slot", "id": "p1", "label": "誰", "example": "媽媽[˙ㄇㄚ]"}, {"type": "fixed", "text": "和"}, {"type": "slot", "id": "p2", "label": "誰", "example": "表姐"}, {"type": "fixed", "text": "一[ㄧˋ]起"}, {"type": "slot", "id": "v1", "label": "動作", "example": "切"}, {"type": "slot", "id": "o1", "label": "什麼", "example": "蛋糕"}, {"type": "fixed", "text": "。"}], "bricks": {"p1": [{"text": "爸爸[˙ㄅㄚ]", "tags": ["person"]}, {"text": "哥哥[˙ㄍㄜ]", "tags": ["person"]}, {"text": "我", "tags": ["person"]}, {"text": "妹妹[˙ㄇㄟ]", "tags": ["person"]}, {"text": "老師", "tags": ["person"]}], "p2": [{"text": "弟弟[˙ㄉㄧ]", "tags": ["person"]}, {"text": "小明", "tags": ["person"]}, {"text": "小朋友", "tags": ["person"]}, {"text": "媽媽[˙ㄇㄚ]", "tags": ["person"]}, {"text": "同學", "tags": ["person"]}], "v1": [{"text": "看", "tags": ["read"]}, {"text": "畫", "tags": ["draw"]}, {"text": "吃", "tags": ["eat"]}, {"text": "玩", "tags": ["play"]}, {"text": "唱", "tags": ["sing"]}, {"text": "摺", "tags": ["fold"]}], "o1": [{"text": "故事書", "match": ["read"]}, {"text": "圖畫", "match": ["draw"]}, {"text": "蘋果", "match": ["eat"]}, {"text": "餅乾", "match": ["eat"]}, {"text": "積木", "match": ["play"]}, {"text": "兒歌", "match": ["sing"]}, {"text": "紙飛機", "match": ["fold", "play"]}]}, "ideas": ["我和弟弟[˙ㄉㄧ]一[ㄧˋ]起玩積木。", "爸爸[˙ㄅㄚ]和哥哥[˙ㄍㄜ]一[ㄧˋ]起看故事書。", "妹妹[˙ㄇㄟ]和同學一[ㄧˋ]起唱兒歌。", "老師和小朋友一[ㄧˋ]起畫圖畫。"]}, {"id": "p4", "num": 4, "title": "（地方）（方位）是（誰的）（物品）。", "example": "書桌下是小海的雨傘。", "verticalCells": [{"type": "slot", "example": "書桌", "label": "地方／家具", "flex": 1.7}, {"type": "slot", "example": "下", "label": "方位", "flex": 1.15}, {"type": "fixed", "text": "是", "flex": 0.9}, {"type": "slot", "example": "小海的", "label": "誰的", "flex": 2.0}, {"type": "slot", "example": "雨傘", "label": "物品", "flex": 1.9}, {"type": "punct", "text": "。", "flex": 0.6}], "slots": [{"type": "slot", "id": "loc", "label": "哪裡", "example": "書桌"}, {"type": "slot", "id": "pos", "label": "方位", "example": "下"}, {"type": "fixed", "text": "是"}, {"type": "slot", "id": "who", "label": "誰的", "example": "小海的"}, {"type": "slot", "id": "obj", "label": "什麼東西", "example": "雨傘"}, {"type": "fixed", "text": "。"}], "bricks": {"loc": [{"text": "椅子[˙ㄗ]", "tags": ["surf"]}, {"text": "書包", "tags": ["box"]}, {"text": "大樹", "tags": ["surf"]}, {"text": "鉛筆盒", "tags": ["box"]}, {"text": "餐桌", "tags": ["surf"]}, {"text": "衣櫃", "tags": ["box"]}], "pos": [{"text": "上", "match": ["surf"]}, {"text": "下", "match": ["surf"]}, {"text": "旁", "match": ["surf", "box"]}, {"text": "裡", "match": ["box"]}], "who": [{"text": "弟弟[˙ㄉㄧ]的", "tags": ["owner"]}, {"text": "媽媽[˙ㄇㄚ]的", "tags": ["owner"]}, {"text": "我的", "tags": ["owner"]}, {"text": "哥哥[˙ㄍㄜ]的", "tags": ["owner"]}, {"text": "小美的", "tags": ["owner"]}], "obj": [{"text": "水壺", "tags": ["item"]}, {"text": "彩色筆", "tags": ["item"]}, {"text": "故事書", "tags": ["item"]}, {"text": "帽子[˙ㄗ]", "tags": ["item"]}, {"text": "皮球", "tags": ["item"]}, {"text": "橡皮擦", "tags": ["item"]}]}, "ideas": ["書包裡是我的故事書。", "大樹下是弟弟[˙ㄉㄧ]的皮球。", "鉛筆盒裡是小美的橡皮擦。", "椅子[˙ㄗ]上是媽媽[˙ㄇㄚ]的帽子[˙ㄗ]。"]}, {"id": "p5", "num": 5, "title": "這是（誰）的（物品）。", "example": "這是我的書櫃。", "verticalCells": [{"type": "fixed", "text": "這是", "flex": 1.4}, {"type": "slot", "example": "我", "label": "誰", "flex": 1.6}, {"type": "fixed", "text": "的", "flex": 1.0}, {"type": "slot", "example": "書櫃", "label": "什麼物品", "flex": 2.6}, {"type": "punct", "text": "。", "flex": 0.65}], "slots": [{"type": "fixed", "text": "這是"}, {"type": "slot", "id": "who", "label": "誰", "example": "我"}, {"type": "fixed", "text": "的"}, {"type": "slot", "id": "obj", "label": "什麼物品", "example": "書櫃"}, {"type": "fixed", "text": "。"}], "bricks": {"who": [{"text": "爸爸[˙ㄅㄚ]", "tags": ["owner"]}, {"text": "媽媽[˙ㄇㄚ]", "tags": ["owner"]}, {"text": "哥哥[˙ㄍㄜ]", "tags": ["owner"]}, {"text": "妹妹[˙ㄇㄟ]", "tags": ["owner"]}, {"text": "老師", "tags": ["owner"]}, {"text": "小宇", "tags": ["owner"]}], "obj": [{"text": "鉛筆盒", "tags": ["item"]}, {"text": "彩色筆", "tags": ["item"]}, {"text": "書包", "tags": ["item"]}, {"text": "水壺", "tags": ["item"]}, {"text": "故事書", "tags": ["item"]}, {"text": "雨傘", "tags": ["item"]}, {"text": "腳踏車", "tags": ["item"]}, {"text": "玩具車", "tags": ["item"]}]}, "ideas": ["這是爸爸[˙ㄅㄚ]的雨傘。", "這是妹妹[˙ㄇㄟ]的彩色筆。", "這是哥哥[˙ㄍㄜ]的腳踏車。", "這是老師的故事書。"]}], "WS5": [{"id": "i5_1", "idiomKey": "手舞足蹈", "lesson": "第一課", "chars": ["手", "舞", "足", "蹈"], "blanks": [0], "desc": "高興得手腳都舞動起來。"}, {"id": "i5_2", "idiomKey": "力爭上游", "lesson": "第一課", "chars": ["力", "爭", "上", "游"], "blanks": [2], "desc": "努力學習，求取進步。"}, {"id": "i5_3", "idiomKey": "口是心非", "lesson": "第二課", "chars": ["口", "是", "心", "非"], "blanks": [0, 1], "desc": "嘴巴說的和心裡想的不一[ㄧˊ]樣。"}, {"id": "i5_4", "idiomKey": "多此一舉", "lesson": "第二課", "chars": ["多", "此", "一", "舉"], "blanks": [0], "desc": "做了不必要、多餘的事情。"}, {"id": "i5_5", "idiomKey": "人山人海", "lesson": "第三課", "chars": ["人", "山", "人", "海"], "blanks": [1, 3], "desc": "形容人非常多，聚集在一[ㄧˋ]起，很熱鬧。"}, {"id": "i5_6", "idiomKey": "大公無私", "lesson": "第三課", "chars": ["大", "公", "無", "私"], "blanks": [0], "desc": "做事公平公正，不偏心。"}, {"id": "i5_7", "idiomKey": "兩全其美", "lesson": "第四課", "chars": ["兩", "全", "其", "美"], "blanks": [0], "desc": "讓雙方都能得到滿意的結果。"}, {"id": "i5_8", "idiomKey": "眉開眼笑", "lesson": "第四課", "chars": ["眉", "開", "眼", "笑"], "blanks": [1], "desc": "形容非常高興的樣子[˙ㄗ]。"}, {"id": "i5_9", "idiomKey": "班門弄斧", "lesson": "第五課", "chars": ["班", "門", "弄", "斧"], "blanks": [1], "desc": "在專家面前賣弄自己的本領。"}, {"id": "i5_10", "idiomKey": "大同小異", "lesson": "第五課", "chars": ["大", "同", "小", "異"], "blanks": [1], "desc": "大部分相同，只有一[ㄧˋ]點不同。"}, {"id": "i5_11", "idiomKey": "黑白分明", "lesson": "第六課", "chars": ["黑", "白", "分", "明"], "blanks": [1], "desc": "黑白區別清楚，也比喻能分辨是非善惡。"}, {"id": "i5_12", "idiomKey": "走馬看花", "lesson": "第六課", "chars": ["走", "馬", "看", "花"], "blanks": [0, 3], "desc": "匆匆忙忙地觀看，沒有仔細了解。"}], "WS6": [{"id": "i6_1", "num": 1, "idiomKey": "手舞足蹈", "question": "聽到班上得到比賽第一名，小安開心得又跳又拍手。可以用哪一[ㄧˊ]個成語來形容小安的樣子[˙ㄗ]？", "options": ["力爭上游", "手舞足蹈", "走馬看花", "大同小異"], "answer": "手舞足蹈"}, {"id": "i6_2", "num": 2, "idiomKey": "人山人海", "question": "假日，小晴和同學一[ㄧˋ]起到動物園玩，入口處排著長[ㄔㄤˊ]長[ㄔㄤˊ]的隊伍，園裡到處都是遊客，走起路來還要小心，才不會撞到別人。可以用哪一[ㄧˊ]個成語來形容這個情景？", "options": ["大同小異", "兩全其美", "班門弄斧", "人山人海"], "answer": "人山人海"}, {"id": "i6_3", "num": 3, "idiomKey": "力爭上游", "question": "小宇這次考得不理想，他沒有放棄，每天認真練習，希望下一[ㄧˊ]次能更進步。可以用哪一[ㄧˊ]個成語來形容小宇？", "options": ["力爭上游", "大公無私", "黑白分明", "眉開眼笑"], "answer": "力爭上游"}, {"id": "i6_4", "num": 4, "idiomKey": "口是心非", "question": "小美明明很想玩積木，卻對同學說自己一[ㄧˋ]點也不想玩。可以用哪一[ㄧˊ]個成語來形容小美的表現？", "options": ["兩全其美", "人山人海", "班門弄斧", "口是心非"], "answer": "口是心非"}, {"id": "i6_5", "num": 5, "idiomKey": "多此一舉", "question": "小安的手已經洗乾淨了，沒有碰到任何東西，卻又馬上洗了一[ㄧˊ]次。可以用哪一[ㄧˊ]個成語來形容他的做法？", "options": ["大同小異", "兩全其美", "多此一舉", "大公無私"], "answer": "多此一舉"}, {"id": "i6_6", "num": 6, "idiomKey": "大公無私", "question": "小傑擔任遊戲裁判，即使好朋友犯規，他也照規則處[ㄔㄨˇ]理，沒有偏心。可以用哪一[ㄧˊ]個成語來形容小傑？", "options": ["大公無私", "口是心非", "手舞足蹈", "走馬看花"], "answer": "大公無私"}, {"id": "i6_7", "num": 7, "idiomKey": "兩全其美", "question": "小晴想畫畫，弟弟[˙ㄉㄧ]想聽故事，媽媽[˙ㄇㄚ]一[ㄧˋ]邊說故事，一[ㄧˋ]邊讓小晴畫故事中的圖畫，兩人都很開心。可以用哪一[ㄧˊ]個成語來形容媽媽[˙ㄇㄚ]的做法？", "options": ["多此一舉", "力爭上游", "黑白分明", "兩全其美"], "answer": "兩全其美"}, {"id": "i6_8", "num": 8, "idiomKey": "眉開眼笑", "question": "小花收到期待已久的生日禮物，眼睛笑得彎彎的，臉上露出大大的笑容。可以用哪一[ㄧˊ]個成語來形容小花的樣子[˙ㄗ]？", "options": ["口是心非", "眉開眼笑", "人山人海", "班門弄斧"], "answer": "眉開眼笑"}, {"id": "i6_9", "num": 9, "idiomKey": "班門弄斧", "question": "才學會畫一[ㄧˋ]朵花的小宇，在教[ㄐㄧㄠ]畫畫的老師面前，得意地說自己畫得比老師還厲害。可以用哪一[ㄧˊ]個成語來形容小宇？", "options": ["班門弄斧", "大同小異", "走馬看花", "大公無私"], "answer": "班門弄斧"}, {"id": "i6_10", "num": 10, "idiomKey": "大同小異", "question": "小文和小美的水壺外形、大小都一[ㄧˊ]樣，只是顏色不同。可以用哪一[ㄧˊ]個成語來形容這兩個水壺？", "options": ["兩全其美", "黑白分明", "多此一舉", "大同小異"], "answer": "大同小異"}, {"id": "i6_11", "num": 11, "idiomKey": "黑白分明", "question": "小華知道什麼事是對的、什麼事是錯的，即使是好朋友做錯事，他也能指出來。可以用哪一[ㄧˊ]個成語來形容小華？", "options": ["力爭上游", "黑白分明", "人山人海", "眉開眼笑"], "answer": "黑白分明"}, {"id": "i6_12", "num": 12, "idiomKey": "走馬看花", "question": "參觀美術館時，小安匆匆走過每一幅畫，沒有停下來仔細欣賞。可以用哪一[ㄧˊ]個成語來形容小安的做法？", "options": ["大同小異", "手舞足蹈", "走馬看花", "口是心非"], "answer": "走馬看花"}]};
+
+/* =========================================================
+   1. Persistent State & Storage
+   ========================================================= */
+const STORAGE_KEY = 'g1_mandarin_final_review_v1';
+
+const defaultState = {
+  mod: 'ws123', // ws123 | ws4 | ws56 | mistakes
+  auxZhuyin: true,
+  stars: 0,
+  // Module 1 settings
+  m1Scope: 'mix', // '1' | '2' | '3' | 'mix'
+  m1RoundSize: 5, // 5 | 10 | 15
+  m1Dir: 'orig',  // 'orig' | 'rev' | 'both'
+  m1AnswerMode: 'choice', // 'choice' | 'write'
+  m1UsedPools: { '1': [], '2': [], '3': [], 'mix': [] },
+  // Module 2 settings
+  m2PatIdx: 0,
+  m2Mode: 'brick', // 'brick' | 'vertical'
+  m2Stamped: {},   // { p1: true, ... }
+  m2SavedSentences: { p1: [], p2: [], p3: [], p4: [], p5: [] },
+  // Module 3 settings
+  m3Scope: 'mix', // 'ws5' | 'ws6' | 'mix'
+  m3AnswerMode: 'choice', // 'choice' | 'write' (for ws5)
+  m3UsedPools: { 'ws5': [], 'ws6': [], 'mix': [] },
+  // Mistakes
+  // Each item: { key, type: 'ws123'|'ws5'|'ws6', id, dirMode? }
+  mistakes: [],
+  m4Filter: 'all',
+  m4AnswerMode: 'choice',
+  penColor: '#3B2F2F'
+};
+
+let S = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    return Object.assign(structuredClone(defaultState), parsed, {
+      m1UsedPools: Object.assign(structuredClone(defaultState.m1UsedPools), parsed.m1UsedPools || {}),
+      m2SavedSentences: Object.assign(structuredClone(defaultState.m2SavedSentences), parsed.m2SavedSentences || {}),
+      m3UsedPools: Object.assign(structuredClone(defaultState.m3UsedPools), parsed.m3UsedPools || {}),
+      m2Stamped: parsed.m2Stamped || {},
+      mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : []
+    });
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+  } catch (e) {}
+}
+
+/* =========================================================
+   2. Zhuyin & Text Rendering Utilities
+   ========================================================= */
+function parseAnnotated(text) {
+  const tokens = [];
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    if (i + 1 < text.length && text[i + 1] === '[') {
+      const end = text.indexOf(']', i + 2);
+      const zy = text.slice(i + 2, end);
+      tokens.push({ ch, zy });
+      i = end + 1;
+    } else {
+      const isHan = ch >= '\u4e00' && ch <= '\u9fff';
+      tokens.push({ ch, zy: isHan ? (APP_DATA.BASE_ZHUYIN[ch] || '') : '' });
+      i++;
+    }
+  }
+  return tokens;
+}
+
+function stripAnnotations(text) {
+  return text.replace(/\[[^\]]+\]/g, '');
+}
+
+function renderZhuyinHTML(zy) {
+  if (!zy) return '';
+  let dot = '';
+  let tone = '';
+  let syms = zy;
+  if (syms.startsWith('˙')) {
+    dot = '<span class="rz-dot">˙</span>';
+    syms = syms.slice(1);
+  }
+  const last = syms[syms.length - 1];
+  if (last === 'ˊ' || last === 'ˇ' || last === 'ˋ') {
+    tone = `<span class="rz-tone">${last}</span>`;
+    syms = syms.slice(0, -1);
+  }
+  const symSpans = Array.from(syms).map(s => `<span>${s}</span>`).join('');
+  return `<span class="rzhu"><span class="rz-col">${dot}${symSpans}</span>${tone}</span>`;
+}
+
+function renderRubyCharHTML(ch, zy, isAux = true) {
+  if (!zy) {
+    return `<span class="rchar punct"><span class="rhan">${ch}</span></span>`;
+  }
+  return `<span class="rchar ${isAux ? 'aux' : ''}"><span class="rhan">${ch}</span>${renderZhuyinHTML(zy)}</span>`;
+}
+
+function renderAnnotatedHTML(text, isAux = true) {
+  return parseAnnotated(text).map(t => renderRubyCharHTML(t.ch, t.zy, isAux)).join('');
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function mascotSVG(mood = 'happy', size = 34) {
+  if (mood === 'good') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="flex-shrink:0"><circle cx="32" cy="34" r="24" fill="#FFE082" stroke="#594638" stroke-width="3.5"/><path d="M14 22 L12 8 L25 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5"/><path d="M50 22 L52 8 L39 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5"/><path d="M19 31 Q23 26 27 31" fill="none" stroke="#4A3931" stroke-width="3" stroke-linecap="round"/><path d="M37 31 Q41 26 45 31" fill="none" stroke="#4A3931" stroke-width="3" stroke-linecap="round"/><path d="M25 41 Q32 49 39 41" fill="none" stroke="#4A3931" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="37" r="3.5" fill="#FF8E7B"/><circle cx="47" cy="37" r="3.5" fill="#FF8E7B"/></svg>`;
+  }
+  if (mood === 'bad') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="flex-shrink:0"><circle cx="32" cy="34" r="24" fill="#FFD37D" stroke="#594638" stroke-width="3.5"/><path d="M14 22 L12 8 L25 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5"/><path d="M50 22 L52 8 L39 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5"/><circle cx="23" cy="31" r="3" fill="#4A3931"/><circle cx="41" cy="31" r="3" fill="#4A3931"/><path d="M26 44 Q32 39 38 44" fill="none" stroke="#4A3931" stroke-width="3" stroke-linecap="round"/></svg>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="flex-shrink:0"><circle cx="32" cy="34" r="24" fill="#FFD37D" stroke="#594638" stroke-width="3.5"/><path d="M14 22 L12 8 L25 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5"/><path d="M50 22 L52 8 L39 15 Z" fill="#FFB946" stroke="#594638" stroke-width="3.5"/><circle cx="23" cy="31" r="3" fill="#4A3931"/><circle cx="41" cy="31" r="3" fill="#4A3931"/><path d="M27 41 Q32 46 37 41" fill="none" stroke="#4A3931" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+
+/* =========================================================
+   3. Mistake Book Helpers
+   ========================================================= */
+function addMistake(item) {
+  if (!S.mistakes.some(m => m.key === item.key)) {
+    S.mistakes.push(item);
+    saveState();
+    updateTopBadges();
+  }
+}
+
+function removeMistake(key) {
+  const before = S.mistakes.length;
+  S.mistakes = S.mistakes.filter(m => m.key !== key);
+  if (S.mistakes.length !== before) {
+    saveState();
+    updateTopBadges();
+  }
+}
+
+function addStar(n = 1) {
+  S.stars += n;
+  saveState();
+  updateTopBadges();
+}
+
+function updateTopBadges() {
+  document.getElementById('starCount').textContent = S.stars;
+  const mb = document.getElementById('mistakeBadge');
+  mb.textContent = S.mistakes.length;
+  mb.style.display = S.mistakes.length > 0 ? 'inline-flex' : 'none';
+  document.getElementById('appRoot').classList.toggle('hide-aux-zhuyin', !S.auxZhuyin);
+  const tb = document.getElementById('toggleAuxZhuyin');
+  tb.textContent = S.auxZhuyin ? '注音：開' : '注音：關';
+  tb.classList.toggle('on', S.auxZhuyin);
+}
+
+/* =========================================================
+   4. Canvas Handwriting Controller (High-DPI Apple Pencil Ready)
+   ========================================================= */
+const activeCanvases = new Map();
+
+function initCanvas(canvasEl, key) {
+  if (!canvasEl) return;
+  const rect = canvasEl.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 2, 3);
+  const w = Math.max(10, Math.round(rect.width));
+  const h = Math.max(10, Math.round(rect.height));
+  canvasEl.width = w * dpr;
+  canvasEl.height = h * dpr;
+  const ctx = canvasEl.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const strokes = [];
+  let drawing = false;
+  let currentStroke = null;
+
+  function getPt(e) {
+    const r = canvasEl.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function redraw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const st of strokes) {
+      if (st.pts.length === 0) continue;
+      ctx.strokeStyle = st.color;
+      ctx.fillStyle = st.color;
+      ctx.lineWidth = st.width;
+      if (st.pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(st.pts[0].x, st.pts[0].y, st.width / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(st.pts[0].x, st.pts[0].y);
+        for (let i = 1; i < st.pts.length; i++) {
+          ctx.lineTo(st.pts[i].x, st.pts[i].y);
+        }
+        ctx.stroke();
+      }
+    }
+  }
+
+  canvasEl.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    canvasEl.setPointerCapture(e.pointerId);
+    drawing = true;
+    const pt = getPt(e);
+    currentStroke = { color: S.penColor, width: w < 150 ? 4.5 : 7, pts: [pt] };
+    strokes.push(currentStroke);
+    redraw();
+  });
+
+  canvasEl.addEventListener('pointermove', (e) => {
+    if (!drawing || !currentStroke) return;
+    e.preventDefault();
+    currentStroke.pts.push(getPt(e));
+    redraw();
+  });
+
+  const endDraw = (e) => {
+    if (!drawing) return;
+    drawing = false;
+    currentStroke = null;
+  };
+  canvasEl.addEventListener('pointerup', endDraw);
+  canvasEl.addEventListener('pointercancel', endDraw);
+
+  activeCanvases.set(key, {
+    clear: () => { strokes.length = 0; redraw(); },
+    undo: () => { strokes.pop(); redraw(); },
+    hasInk: () => strokes.length > 0
+  });
+}
+
+function guideSVG(type) {
+  if (type === 'zhuyin') {
+    return `<svg class="hw-guide-svg" viewBox="0 0 180 250">
+      <line x1="120" y1="12" x2="120" y2="238" stroke="#E5D5C5" stroke-width="2" stroke-dasharray="6 6"/>
+      <line x1="16" y1="88" x2="112" y2="88" stroke="#EFE4D8" stroke-width="2" stroke-dasharray="5 5"/>
+      <line x1="16" y1="165" x2="112" y2="165" stroke="#EFE4D8" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="150" y="130" text-anchor="middle" fill="#DFCBB8" font-size="14" font-weight="700">聲調</text>
+    </svg>`;
+  }
+  return `<svg class="hw-guide-svg" viewBox="0 0 240 240">
+    <line x1="120" y1="8" x2="120" y2="232" stroke="#E5D5C5" stroke-width="2" stroke-dasharray="7 6"/>
+    <line x1="8" y1="120" x2="232" y2="120" stroke="#E5D5C5" stroke-width="2" stroke-dasharray="7 6"/>
+    <line x1="14" y1="14" x2="226" y2="226" stroke="#F1E7DC" stroke-width="1.5" stroke-dasharray="5 7"/>
+    <line x1="226" y1="14" x2="14" y2="226" stroke="#F1E7DC" stroke-width="1.5" stroke-dasharray="5 7"/>
+  </svg>`;
+}
+
+/* =========================================================
+   5. Session Runtime States (Non-persisted round state)
+   ========================================================= */
+let M1 = {
+  round: [],      // array of prepared question instances
+  qIdx: 0,
+  blankIdx: 0,
+  finished: false,
+  feedback: { mood: 'happy', text: '點選或手寫填入高亮的空格喔！' },
+  hwRevealed: false,
+  hwTrace: false,
+  wrongOptFlash: null
+};
+
+let M2 = {
+  brickFilled: {},     // { slotId: brickObj }
+  activeSlotId: null,
+  feedback: { mood: 'happy', text: '點選下方詞語積木，拼出自己的好句子！' },
+  showIdeas: false
+};
+
+let M3 = {
+  round: [],      // array of 6 prepared idiom items (ws5 or ws6)
+  qIdx: 0,
+  blankPosIdx: 0, // for ws5 choice mode
+  finished: false,
+  feedback: { mood: 'happy', text: '選出最適合的答案吧！' },
+  showZhuyinHint: false,
+  hwRevealed: false,
+  hwTrace: false,
+  wrongOptFlash: null
+};
+
+let M4 = {
+  practicing: false,
+  queue: [],      // mistake session items
+  idx: 0,
+  blankIdx: 0,
+  finished: false,
+  clearedCount: 0,
+  feedback: { mood: 'happy', text: '一起把不熟的題目全部攻克吧！' },
+  showZhuyinHint: false,
+  hwRevealed: false,
+  hwTrace: false,
+  wrongOptFlash: null
+};
+
+/* =========================================================
+   6. Module 1 Logic: 國字與注音 (15 Full Questions)
+   ========================================================= */
+function getM1PoolIds(scope) {
+  if (scope === 'mix') return APP_DATA.WS123.map(q => q.id);
+  const sNum = Number(scope);
+  return APP_DATA.WS123.filter(q => q.sheet === sNum).map(q => q.id);
+}
+
+function buildM1QuestionInstance(qId, dirMode) {
+  const raw = APP_DATA.WS123.find(q => q.id === qId);
+  const blanks = [];
+  raw.parts.forEach((p, partIdx) => {
+    if (typeof p === 'object') {
+      let ask = p.orig; // 'char' | 'zhuyin'
+      if (dirMode === 'rev') ask = p.orig === 'char' ? 'zhuyin' : 'char';
+      else if (dirMode === 'both') ask = Math.random() < 0.5 ? 'char' : 'zhuyin';
+
+      const opts = ask === 'char'
+        ? shuffle([p.b, ...shuffle(APP_DATA.CHAR_DISTRACTORS[p.b]).slice(0, 3)])
+        : shuffle([p.z, ...shuffle(APP_DATA.ZHUYIN_DISTRACTORS[p.z]).slice(0, 3)]);
+
+      blanks.push({
+        partIdx,
+        b: p.b,
+        z: p.z,
+        orig: p.orig,
+        ask,
+        options: opts,
+        status: 'pending', // 'pending' | 'correct' | 'wrong'
+        hadWrong: false
+      });
+    }
+  });
+  return { id: raw.id, sheet: raw.sheet, qnum: raw.qnum, parts: raw.parts, dirMode, blanks, hadAnyWrong: false, completed: false };
+}
+
+function startM1Round(forceResetPool = false) {
+  const scope = S.m1Scope;
+  const allIds = getM1PoolIds(scope);
+  if (forceResetPool) S.m1UsedPools[scope] = [];
+
+  const desired = scope === 'mix' ? S.m1RoundSize : 5;
+  let used = S.m1UsedPools[scope] || [];
+  let remaining = allIds.filter(id => !used.includes(id));
+
+  let picked = [];
+  if (remaining.length >= desired) {
+    picked = shuffle(remaining).slice(0, desired);
+    S.m1UsedPools[scope] = [...used, ...picked];
+  } else {
+    // Take remaining first, then reshuffle new cycle for the rest without duplicating inside this round
+    const firstBatch = shuffle(remaining);
+    const need = desired - firstBatch.length;
+    const fresh = shuffle(allIds.filter(id => !firstBatch.includes(id))).slice(0, need);
+    picked = [...firstBatch, ...fresh];
+    S.m1UsedPools[scope] = fresh.slice();
+  }
+  if (S.m1UsedPools[scope].length >= allIds.length) {
+    // Keep full count displayed, will auto-cycle next time
+  }
+  saveState();
+
+  M1.round = picked.map(id => buildM1QuestionInstance(id, S.m1Dir));
+  M1.qIdx = 0;
+  M1.blankIdx = 0;
+  M1.finished = false;
+  M1.hwRevealed = false;
+  M1.hwTrace = false;
+  M1.wrongOptFlash = null;
+  M1.feedback = { mood: 'happy', text: '照著高亮的格子一格一格完成喔！' };
+  render();
+}
+
+function m1AdvanceBlank(ctxObj, isMistakeMode = false) {
+  const q = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  const nextPending = q.blanks.findIndex(b => b.status === 'pending');
+  ctxObj.hwRevealed = false;
+  ctxObj.hwTrace = false;
+  ctxObj.wrongOptFlash = null;
+  if (nextPending !== -1) {
+    ctxObj.blankIdx = nextPending;
+  } else {
+    q.completed = true;
+    if (!q.hadAnyWrong) {
+      addStar(2);
+      if (isMistakeMode) {
+        removeMistake(ctxObj.queue[ctxObj.idx].key);
+        ctxObj.clearedCount++;
+        ctxObj.feedback = { mood: 'good', text: '太強了！全對過關，這題已從錯題本畢業！⭐+2' };
+      } else {
+        ctxObj.feedback = { mood: 'good', text: '整題全對！好棒喔！獲得 2 顆小星星 ⭐' };
+      }
+    } else {
+      addStar(1);
+      if (!isMistakeMode) {
+        addMistake({ key: `ws123:${q.id}:${q.dirMode}`, type: 'ws123', id: q.id, dirMode: q.dirMode });
+        ctxObj.feedback = { mood: 'happy', text: '完成這題了！有答錯的格子，已幫你收進錯題本喔！' };
+      } else {
+        ctxObj.feedback = { mood: 'happy', text: '完成這題了！沒關係，這題先留在錯題本下次再挑戰！' };
+      }
+    }
+  }
+}
+
+function handleM1Choice(val, ctxObj, isMistakeMode = false) {
+  const q = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  if (q.completed) return;
+  const blank = q.blanks[ctxObj.blankIdx];
+  if (!blank || blank.status !== 'pending') return;
+
+  const expected = blank.ask === 'char' ? blank.b : blank.z;
+  if (val === expected) {
+    blank.status = blank.hadWrong ? 'wrong' : 'correct';
+    ctxObj.feedback = { mood: 'good', text: blank.hadWrong ? '對了！記起來了很棒喔！' : '答對了！繼續下一格！' };
+    m1AdvanceBlank(ctxObj, isMistakeMode);
+    render();
+  } else {
+    blank.hadWrong = true;
+    q.hadAnyWrong = true;
+    ctxObj.wrongOptFlash = val;
+    ctxObj.feedback = { mood: 'bad', text: '再仔細看一次喔！你可以的！' };
+    render();
+    setTimeout(() => {
+      if (ctxObj.wrongOptFlash === val) {
+        ctxObj.wrongOptFlash = null;
+        render();
+      }
+    }, 450);
+  }
+}
+
+function handleM1SelfGrade(isRight, ctxObj, isMistakeMode = false) {
+  const q = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  if (q.completed) return;
+  const blank = q.blanks[ctxObj.blankIdx];
+  if (!blank) return;
+  if (isRight) {
+    blank.status = 'correct';
+    ctxObj.feedback = { mood: 'good', text: '手寫成功！字寫得真認真！' };
+  } else {
+    blank.status = 'wrong';
+    blank.hadWrong = true;
+    q.hadAnyWrong = true;
+    ctxObj.feedback = { mood: 'bad', text: '沒關係，看清楚筆畫或注音，下次一定會！' };
+  }
+  m1AdvanceBlank(ctxObj, isMistakeMode);
+  render();
+}
+
+/* =========================================================
+   7. Module 2 Logic: 照樣寫句子 (WS4, 5 Patterns)
+   ========================================================= */
+function selectM2Pattern(idx) {
+  S.m2PatIdx = idx;
+  saveState();
+  const pat = APP_DATA.WS4[idx];
+  M2.brickFilled = {};
+  const firstSlot = pat.slots.find(s => s.type === 'slot' && !s.mirror);
+  M2.activeSlotId = firstSlot ? firstSlot.id : null;
+  M2.showIdeas = false;
+  M2.feedback = { mood: 'happy', text: S.m2Mode === 'brick' ? '點選詞語積木，組出通順的句子吧！' : '看著右邊例句，在左邊空白格寫出你的新句子！' };
+  render();
+}
+
+function pickM2Brick(slotId, brickObj) {
+  const pat = APP_DATA.WS4[S.m2PatIdx];
+  M2.brickFilled[slotId] = brickObj;
+  // Auto-mirror if another slot mirrors this one (Pattern 2 measure word)
+  pat.slots.forEach(s => {
+    if (s.mirror === slotId) M2.brickFilled[s.id] = brickObj;
+  });
+  // Move focus to next empty non-mirror slot
+  const nextEmpty = pat.slots.find(s => s.type === 'slot' && !s.mirror && !M2.brickFilled[s.id]);
+  if (nextEmpty) M2.activeSlotId = nextEmpty.id;
+  M2.feedback = { mood: 'happy', text: nextEmpty ? `已放入「${stripAnnotations(brickObj.text)}」，再選「${nextEmpty.label}」喔！` : '都填好了！按「檢查句子」看看通不通順吧！' };
+  render();
+}
+
+function checkM2BrickSentence() {
+  const pat = APP_DATA.WS4[S.m2PatIdx];
+  const empty = pat.slots.find(s => s.type === 'slot' && !M2.brickFilled[s.id]);
+  if (empty) {
+    M2.activeSlotId = empty.id;
+    M2.feedback = { mood: 'bad', text: `還有「${empty.label}」還沒選積木喔！` };
+    render();
+    return;
+  }
+
+  // Semantic compatibility check
+  let issue = '';
+  if (pat.id === 'p1') {
+    const a = M2.brickFilled['s1'], b = M2.brickFilled['s2'];
+    if (b.match && !b.match.some(t => a.tags.includes(t))) {
+      issue = `「${stripAnnotations(a.text)}真${stripAnnotations(b.text)}」好像怪怪的，換一個更合適的詞試試看！`;
+    }
+  } else if (pat.id === 'p2') {
+    const m = M2.brickFilled['m1'], n = M2.brickFilled['n1'];
+    if (n.match && !n.match.some(t => m.tags.includes(t))) {
+      issue = `量詞「${stripAnnotations(m.text)}」和「${stripAnnotations(n.text)}」不搭喔！想想看「${stripAnnotations(n.text)}」要用哪個量詞？`;
+    }
+  } else if (pat.id === 'p3') {
+    const p1 = M2.brickFilled['p1'], p2 = M2.brickFilled['p2'];
+    const v = M2.brickFilled['v1'], o = M2.brickFilled['o1'];
+    if (stripAnnotations(p1.text) === stripAnnotations(p2.text)) {
+      issue = '兩個人物不能選同一個人喔，換一位家人或同學吧！';
+    } else if (o.match && !o.match.some(t => v.tags.includes(t))) {
+      issue = `「${stripAnnotations(v.text)}${stripAnnotations(o.text)}」搭起來不太自然，換個動作或事物試試看！`;
+    }
+  } else if (pat.id === 'p4') {
+    const loc = M2.brickFilled['loc'], pos = M2.brickFilled['pos'];
+    if (pos.match && !pos.match.some(t => loc.tags.includes(t))) {
+      issue = `「${stripAnnotations(loc.text)}${stripAnnotations(pos.text)}」不太合理喔，換個方位試試看！`;
+    }
+  }
+
+  if (issue) {
+    M2.feedback = { mood: 'bad', text: issue };
+    render();
+    return;
+  }
+
+  const fullText = pat.slots.map(s => s.type === 'fixed' ? stripAnnotations(s.text) : stripAnnotations(M2.brickFilled[s.id].text)).join('');
+  if (!S.m2SavedSentences[pat.id].includes(fullText)) {
+    S.m2SavedSentences[pat.id].unshift(fullText);
+    addStar(1);
+  }
+  S.m2Stamped[pat.id] = true;
+  saveState();
+  M2.feedback = { mood: 'good', text: `超棒的好句子：「${fullText}」！蓋上過關星星章 ⭐` };
+  render();
+}
+
+/* =========================================================
+   8. Module 3 Logic: 成語挑戰 (WS5 & WS6, 6 per round, No Same Idiom)
+   ========================================================= */
+function getM3AllPool(scope) {
+  if (scope === 'ws5') return APP_DATA.WS5.map(x => ({ kind: 'ws5', id: x.id, idiomKey: x.idiomKey }));
+  if (scope === 'ws6') return APP_DATA.WS6.map(x => ({ kind: 'ws6', id: x.id, idiomKey: x.idiomKey }));
+  return [
+    ...APP_DATA.WS5.map(x => ({ kind: 'ws5', id: x.id, idiomKey: x.idiomKey })),
+    ...APP_DATA.WS6.map(x => ({ kind: 'ws6', id: x.id, idiomKey: x.idiomKey }))
+  ];
+}
+
+function buildM3ItemInstance(entry) {
+  if (entry.kind === 'ws5') {
+    const raw = APP_DATA.WS5.find(x => x.id === entry.id);
+    const blankStates = raw.blanks.map(pos => {
+      const ans = raw.chars[pos];
+      return {
+        pos,
+        ans,
+        zy: APP_DATA.BASE_ZHUYIN[ans] || '',
+        options: shuffle([ans, ...shuffle(APP_DATA.CHAR_DISTRACTORS[ans]).slice(0, 3)]),
+        status: 'pending',
+        hadWrong: false
+      };
+    });
+    return { kind: 'ws5', id: raw.id, idiomKey: raw.idiomKey, lesson: raw.lesson, chars: raw.chars, desc: raw.desc, blankStates, hadAnyWrong: false, completed: false };
+  } else {
+    const raw = APP_DATA.WS6.find(x => x.id === entry.id);
+    const ws5Match = APP_DATA.WS5.find(x => x.idiomKey === raw.idiomKey);
+    return {
+      kind: 'ws6', id: raw.id, num: raw.num, idiomKey: raw.idiomKey,
+      lesson: ws5Match ? ws5Match.lesson : '',
+      desc: ws5Match ? ws5Match.desc : '',
+      question: raw.question,
+      options: shuffle(raw.options),
+      answer: raw.answer,
+      hadAnyWrong: false,
+      completed: false
+    };
+  }
+}
+
+function startM3Round(forceResetPool = false) {
+  const scope = S.m3Scope;
+  const allEntries = getM3AllPool(scope);
+  if (forceResetPool) S.m3UsedPools[scope] = [];
+
+  let used = S.m3UsedPools[scope] || [];
+  let remaining = shuffle(allEntries.filter(e => !used.includes(e.id)));
+
+  // Pick 6 items ensuring NO duplicate idiomKey within the same 6-question round!
+  const picked = [];
+  const usedIdiomsInRound = new Set();
+
+  function pickFrom(list) {
+    for (const item of list) {
+      if (picked.length >= 6) break;
+      if (usedIdiomsInRound.has(item.idiomKey)) continue;
+      if (picked.some(p => p.id === item.id)) continue;
+      picked.push(item);
+      usedIdiomsInRound.add(item.idiomKey);
+    }
+  }
+
+  pickFrom(remaining);
+
+  if (picked.length < 6) {
+    // Reshuffle full pool to top up without duplicating idiomKey in this round
+    const fresh = shuffle(allEntries);
+    const prevLen = picked.length;
+    pickFrom(fresh);
+    const newlyUsedFromCycle = picked.slice(prevLen).map(p => p.id);
+    S.m3UsedPools[scope] = newlyUsedFromCycle;
+  } else {
+    S.m3UsedPools[scope] = [...used, ...picked.map(p => p.id)];
+    if (S.m3UsedPools[scope].length >= allEntries.length) {
+      S.m3UsedPools[scope] = [];
+    }
+  }
+  saveState();
+
+  M3.round = picked.map(buildM3ItemInstance);
+  M3.qIdx = 0;
+  M3.blankPosIdx = 0;
+  M3.finished = false;
+  M3.showZhuyinHint = false;
+  M3.hwRevealed = false;
+  M3.hwTrace = false;
+  M3.wrongOptFlash = null;
+  M3.feedback = { mood: 'happy', text: '6 題一回合的成語挑戰開始囉！' };
+  render();
+}
+
+function handleWs5Choice(ch, ctxObj, isMistakeMode = false) {
+  const item = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  if (item.completed) return;
+  const bIdx = isMistakeMode ? ctxObj.blankIdx : ctxObj.blankPosIdx;
+  const b = item.blankStates[bIdx];
+  if (!b || b.status !== 'pending') return;
+
+  if (ch === b.ans) {
+    b.status = b.hadWrong ? 'wrong' : 'correct';
+    const nextPending = item.blankStates.findIndex(x => x.status === 'pending');
+    if (nextPending !== -1) {
+      if (isMistakeMode) ctxObj.blankIdx = nextPending;
+      else ctxObj.blankPosIdx = nextPending;
+      ctxObj.feedback = { mood: 'good', text: '這格答對了！再填下一個字！' };
+    } else {
+      item.completed = true;
+      if (!item.hadAnyWrong) {
+        addStar(1);
+        if (isMistakeMode) {
+          removeMistake(ctxObj.queue[ctxObj.idx].key);
+          ctxObj.clearedCount++;
+          ctxObj.feedback = { mood: 'good', text: `答對了！「${item.idiomKey}」已從錯題本畢業！⭐` };
+        } else {
+          ctxObj.feedback = { mood: 'good', text: `完全正確！這句成語是「${item.idiomKey}」！⭐` };
+        }
+      } else {
+        if (!isMistakeMode) {
+          addMistake({ key: `ws5:${item.id}`, type: 'ws5', id: item.id });
+          ctxObj.feedback = { mood: 'happy', text: `完成了「${item.idiomKey}」，已收進錯題本方便再複習！` };
+        } else {
+          ctxObj.feedback = { mood: 'happy', text: `完成了「${item.idiomKey}」，先留在錯題本下次再挑戰！` };
+        }
+      }
+    }
+    render();
+  } else {
+    b.hadWrong = true;
+    item.hadAnyWrong = true;
+    ctxObj.wrongOptFlash = ch;
+    ctxObj.feedback = { mood: 'bad', text: '不太對喔，看看下面的成語解釋再選一次！' };
+    render();
+    setTimeout(() => {
+      if (ctxObj.wrongOptFlash === ch) {
+        ctxObj.wrongOptFlash = null;
+        render();
+      }
+    }, 450);
+  }
+}
+
+function handleWs5SelfGrade(isRight, ctxObj, isMistakeMode = false) {
+  const item = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  if (item.completed) return;
+  item.completed = true;
+  item.blankStates.forEach(b => {
+    b.status = isRight ? 'correct' : 'wrong';
+    if (!isRight) b.hadWrong = true;
+  });
+  if (isRight) {
+    addStar(1);
+    if (isMistakeMode) {
+      removeMistake(ctxObj.queue[ctxObj.idx].key);
+      ctxObj.clearedCount++;
+      ctxObj.feedback = { mood: 'good', text: `寫對了！「${item.idiomKey}」已從錯題本畢業！⭐` };
+    } else {
+      ctxObj.feedback = { mood: 'good', text: `太棒了！「${item.idiomKey}」手寫過關！⭐` };
+    }
+  } else {
+    item.hadAnyWrong = true;
+    if (!isMistakeMode) {
+      addMistake({ key: `ws5:${item.id}`, type: 'ws5', id: item.id });
+      ctxObj.feedback = { mood: 'bad', text: `已收進錯題本！多看幾次「${item.idiomKey}」就能記熟囉！` };
+    } else {
+      ctxObj.feedback = { mood: 'bad', text: `沒關係，這題先留在錯題本下次再練一次！` };
+    }
+  }
+  render();
+}
+
+function handleWs6Choice(opt, ctxObj, isMistakeMode = false) {
+  const item = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  if (item.completed) return;
+
+  if (opt === item.answer) {
+    item.completed = true;
+    if (!item.hadAnyWrong) {
+      addStar(1);
+      if (isMistakeMode) {
+        removeMistake(ctxObj.queue[ctxObj.idx].key);
+        ctxObj.clearedCount++;
+        ctxObj.feedback = { mood: 'good', text: `答對了！「${item.answer}」已從錯題本畢業！⭐` };
+      } else {
+        ctxObj.feedback = { mood: 'good', text: `答對了！「${item.answer}」：${stripAnnotations(item.desc)}` };
+      }
+    } else {
+      if (!isMistakeMode) {
+        addMistake({ key: `ws6:${item.id}`, type: 'ws6', id: item.id });
+        ctxObj.feedback = { mood: 'happy', text: `正確答案是「${item.answer}」，已收進錯題本！` };
+      } else {
+        ctxObj.feedback = { mood: 'happy', text: `正確答案是「${item.answer}」，先留在錯題本下次再練！` };
+      }
+    }
+    render();
+  } else {
+    item.hadAnyWrong = true;
+    ctxObj.wrongOptFlash = opt;
+    ctxObj.feedback = { mood: 'bad', text: '再仔細讀一下小故事的線索喔！' };
+    render();
+    setTimeout(() => {
+      if (ctxObj.wrongOptFlash === opt) {
+        ctxObj.wrongOptFlash = null;
+        render();
+      }
+    }, 450);
+  }
+}
+
+/* =========================================================
+   9. Module 4 Logic: 錯題本
+   ========================================================= */
+function startMistakePractice() {
+  const filtered = S.mistakes.filter(m => {
+    if (S.m4Filter === 'all') return true;
+    if (S.m4Filter === 'ws123') return m.type === 'ws123';
+    return m.type === 'ws5' || m.type === 'ws6';
+  });
+  if (filtered.length === 0) return;
+
+  M4.queue = shuffle(filtered).map(m => {
+    if (m.type === 'ws123') {
+      return { ...m, instance: buildM1QuestionInstance(m.id, m.dirMode || 'orig') };
+    }
+    return { ...m, instance: buildM3ItemInstance({ kind: m.type, id: m.id }) };
+  });
+  M4.practicing = true;
+  M4.idx = 0;
+  M4.blankIdx = 0;
+  M4.finished = false;
+  M4.clearedCount = 0;
+  M4.showZhuyinHint = false;
+  M4.hwRevealed = false;
+  M4.hwTrace = false;
+  M4.wrongOptFlash = null;
+  M4.feedback = { mood: 'happy', text: '全對就可以把這題從錯題本消滅掉喔！' };
+  render();
+}
+
+/* =========================================================
+   10. UI Rendering
+   ========================================================= */
+function render() {
+  activeCanvases.clear();
+  updateTopBadges();
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mod === S.mod);
+  });
+
+  if (S.mod === 'ws123') renderModule1();
+  else if (S.mod === 'ws4') renderModule2();
+  else if (S.mod === 'ws56') renderModule3();
+  else renderModule4();
+}
+
+/* ---------- Render Module 1 (國字與注音) ---------- */
+function renderModule1() {
+  const ctrl = document.getElementById('ctrlBar');
+  const ws = document.getElementById('workspace');
+
+  const allIds = getM1PoolIds(S.m1Scope);
+  const usedCnt = Math.min((S.m1UsedPools[S.m1Scope] || []).length, allIds.length);
+
+  ctrl.innerHTML = `
+    <div class="ctrl-group">
+      <span class="ctrl-label">範圍</span>
+      <div class="seg">
+        ${[['1','卷(一)'],['2','卷(二)'],['3','卷(三)'],['mix','三卷混考']].map(([v,lbl]) =>
+          `<button class="seg-btn ${S.m1Scope===v?'active c-peach':''}" data-m1-scope="${v}">${lbl}</button>`
+        ).join('')}
+      </div>
+      ${S.m1Scope === 'mix' ? `
+        <div class="seg">
+          ${[5,10,15].map(n =>
+            `<button class="seg-btn ${S.m1RoundSize===n?'active c-lemon':''}" data-m1-size="${n}">${n}題</button>`
+          ).join('')}
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">考法</span>
+      <div class="seg">
+        ${[['orig','原卷方向'],['rev','反向考題'],['both','雙向混考']].map(([v,lbl]) =>
+          `<button class="seg-btn ${S.m1Dir===v?'active c-sky':''}" data-m1-dir="${v}">${lbl}</button>`
+        ).join('')}
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="seg">
+        <button class="seg-btn ${S.m1AnswerMode==='choice'?'active c-mint':''}" data-m1-mode="choice">👆 點選快刷</button>
+        <button class="seg-btn ${S.m1AnswerMode==='write'?'active c-mint':''}" data-m1-mode="write">✍️ 手寫練字</button>
+      </div>
+      <div class="pool-info">
+        <span>已出 ${usedCnt}/${allIds.length} 題</span>
+        <button class="icon-btn" id="m1NewRoundBtn" style="padding:2px 8px;font-size:12px;">換一輪</button>
+      </div>
+    </div>
+  `;
+
+  ctrl.querySelectorAll('[data-m1-scope]').forEach(b => b.onclick = () => {
+    S.m1Scope = b.dataset.m1Scope; saveState(); startM1Round();
+  });
+  ctrl.querySelectorAll('[data-m1-size]').forEach(b => b.onclick = () => {
+    S.m1RoundSize = Number(b.dataset.m1Size); saveState(); startM1Round();
+  });
+  ctrl.querySelectorAll('[data-m1-dir]').forEach(b => b.onclick = () => {
+    S.m1Dir = b.dataset.m1Dir; saveState(); startM1Round();
+  });
+  ctrl.querySelectorAll('[data-m1-mode]').forEach(b => b.onclick = () => {
+    S.m1AnswerMode = b.dataset.m1Mode; M1.hwRevealed = false; M1.hwTrace = false; saveState(); render();
+  });
+  document.getElementById('m1NewRoundBtn').onclick = () => startM1Round();
+
+  if (M1.round.length === 0) {
+    startM1Round();
+    return;
+  }
+
+  if (M1.finished) {
+    const perfect = M1.round.filter(q => !q.hadAnyWrong).length;
+    ws.innerHTML = `
+      <div class="panel panel-full">
+        <div class="round-summary">
+          <div class="stamp-circle"><span>${perfect}/${M1.round.length}</span><span style="font-size:14px;">全對大題</span></div>
+          <h2 style="margin:4px 0 0;font-size:26px;">本輪國字注音複習完成！🎉</h2>
+          <p style="margin:0;font-size:16px;color:#7E6B60;">不重複題庫已累積練習 ${usedCnt} / ${allIds.length} 題，繼續下一輪會自動出還沒練過的題目！</p>
+          <div style="display:flex;gap:12px;margin-top:8px;">
+            <button class="btn btn-primary" id="m1NextRoundBtn">再來下一輪（不重複） →</button>
+            ${S.mistakes.length > 0 ? `<button class="btn btn-lemon" id="goMistakesBtn">去錯題本複習 (${S.mistakes.length})</button>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('m1NextRoundBtn').onclick = () => startM1Round();
+    const gm = document.getElementById('goMistakesBtn');
+    if (gm) gm.onclick = () => { S.mod = 'mistakes'; M4.practicing = false; saveState(); render(); };
+    return;
+  }
+
+  renderM1QuestionPanels(ws, M1, S.m1AnswerMode, false);
+}
+
+function renderM1QuestionPanels(ws, ctxObj, answerMode, isMistakeMode) {
+  const q = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  const totalQ = isMistakeMode ? ctxObj.queue.length : ctxObj.round.length;
+  const curIdx = isMistakeMode ? ctxObj.idx : ctxObj.qIdx;
+  const activeBlank = q.blanks[ctxObj.blankIdx];
+  const sheetCn = ['','一','二','三'][q.sheet];
+  const dirLabel = q.dirMode === 'orig' ? '原卷方向' : q.dirMode === 'rev' ? '反向考題' : '雙向混考';
+
+  // Build sentence HTML with interactive blanks
+  let bCounter = 0;
+  const sentenceHTML = q.parts.map(p => {
+    if (typeof p === 'string') {
+      return renderAnnotatedHTML(p, true);
+    }
+    const idx = bCounter++;
+    const b = q.blanks[idx];
+    const isAct = !q.completed && idx === ctxObj.blankIdx;
+    const cls = `blank-unit ${isAct ? 'active' : ''} ${b.status === 'correct' ? 'correct' : b.status === 'wrong' ? 'wrong' : ''}`;
+    const numBadge = `<span class="blank-idx">${idx + 1}</span>`;
+
+    if (b.ask === 'char') {
+      const showChar = b.status !== 'pending' ? b.b : '';
+      return `<span class="${cls}" data-blank-jump="${idx}">
+        ${numBadge}
+        <span class="blank-char-box">${showChar}</span>
+        ${renderZhuyinHTML(b.z)}
+      </span>`;
+    } else {
+      const showZhu = b.status !== 'pending' ? renderZhuyinHTML(b.z) : '<span style="color:#C9B6A3;font-size:15px;font-weight:900;">?</span>';
+      return `<span class="${cls}" data-blank-jump="${idx}">
+        ${numBadge}
+        <span class="blank-target-han">${b.b}</span>
+        <span class="blank-zhu-box">${showZhu}</span>
+      </span>`;
+    }
+  }).join('');
+
+  // Progress dots
+  const dotsHTML = (isMistakeMode ? ctxObj.queue : ctxObj.round).map((item, i) => {
+    const inst = isMistakeMode ? item.instance : item;
+    let c = 'pdot';
+    if (i === curIdx) c += ' current';
+    else if (inst.completed) c += inst.hadAnyWrong ? ' wrong' : ' done';
+    return `<span class="${c}"></span>`;
+  }).join('');
+
+  // Right Panel Content
+  let rightHTML = '';
+  if (q.completed) {
+    rightHTML = `
+      <div class="round-summary">
+        <div class="stamp-circle" style="width:100px;height:100px;font-size:21px;">
+          ${q.hadAnyWrong ? '<span>加油！</span>' : '<span>好棒！</span>'}
+        </div>
+        <div style="font-size:20px;font-weight:900;">這一大題的 ${q.blanks.length} 格都完成了！</div>
+        <button class="btn btn-primary" id="m1NextQBtn" style="font-size:18px;padding:13px 26px;">
+          ${curIdx + 1 < totalQ ? '下一題 →' : '看本輪成績 🎉'}
+        </button>
+      </div>
+    `;
+  } else if (answerMode === 'choice') {
+    const askPrompt = activeBlank.ask === 'char'
+      ? `第 ${ctxObj.blankIdx + 1} 格：選出正確的「國字」`
+      : `第 ${ctxObj.blankIdx + 1} 格：選出「${activeBlank.b}」的注音`;
+    const hintTag = activeBlank.ask === 'char'
+      ? `<span class="tag-pill sky" style="padding:3px 10px;">注音 ${renderZhuyinHTML(activeBlank.z)}</span>`
+      : `<span class="tag-pill lemon" style="padding:3px 10px;">國字：${activeBlank.b}</span>`;
+
+    rightHTML = `
+      <div class="answer-header">
+        <div class="answer-prompt">${askPrompt}</div>
+        ${hintTag}
+      </div>
+      <div class="choice-grid">
+        ${activeBlank.options.map(opt => {
+          const isFlash = ctxObj.wrongOptFlash === opt;
+          if (activeBlank.ask === 'char') {
+            return `<button class="choice-card big-char ${isFlash ? 'picked-ng' : ''}" data-m1-opt="${opt}">${opt}</button>`;
+          } else {
+            return `<button class="choice-card big-zhu ${isFlash ? 'picked-ng' : ''}" data-m1-opt="${opt}">${renderZhuyinHTML(opt)}</button>`;
+          }
+        }).join('')}
+      </div>
+    `;
+  } else {
+    // Handwriting Mode
+    const isChar = activeBlank.ask === 'char';
+    const askPrompt = isChar
+      ? `第 ${ctxObj.blankIdx + 1} 格：寫出國字`
+      : `第 ${ctxObj.blankIdx + 1} 格：寫出「${activeBlank.b}」的注音`;
+    const targetBadge = isChar
+      ? `<span class="tag-pill sky">看注音：${renderZhuyinHTML(activeBlank.z)}</span>`
+      : `<span class="tag-pill lemon">看國字：${activeBlank.b}</span>`;
+
+    rightHTML = `
+      <div class="answer-header">
+        <div class="answer-prompt">${askPrompt}</div>
+        ${targetBadge}
+      </div>
+      <div class="hw-area">
+        <div class="hw-canvas-row">
+          <div class="hw-box-wrap ${isChar ? 'tian' : 'zhu-pad'}">
+            ${guideSVG(isChar ? 'tian' : 'zhuyin')}
+            <div class="hw-trace-overlay ${ctxObj.hwTrace ? 'show' : ''}">
+              ${isChar
+                ? `<span class="hw-trace-char">${activeBlank.b}</span>`
+                : `<div style="--zhu-size:44px;">${renderZhuyinHTML(activeBlank.z)}</div>`
+              }
+            </div>
+            <canvas class="hw-canvas" id="m1HwCanvas"></canvas>
+          </div>
+          <div class="hw-answer-card ${ctxObj.hwRevealed ? 'revealed' : ''}">
+            ${ctxObj.hwRevealed ? `
+              <div style="font-size:13px;font-weight:900;color:#217A46;">標準答案</div>
+              ${isChar
+                ? `<div class="hw-ans-char">${activeBlank.b}</div>`
+                : `<div style="--zhu-size:34px;">${renderZhuyinHTML(activeBlank.z)}</div>`
+              }
+              <button class="btn btn-sm" id="m1TraceToggleBtn">${ctxObj.hwTrace ? '隱藏描紅' : '描紅參考'}</button>
+            ` : `
+              <div style="font-size:34px;">✍️</div>
+              <div style="font-size:13.5px;font-weight:800;color:#8D7869;line-height:1.4;">先在格子裡寫完，再按看答案核對喔！</div>
+              <button class="btn btn-lemon btn-sm" id="m1RevealBtn">👀 看答案</button>
+            `}
+          </div>
+        </div>
+        <div class="hw-tools">
+          ${['#3B2F2F','#2D6CDF','#D64550'].map(col =>
+            `<span class="color-dot ${S.penColor===col?'active':''}" style="background:${col}" data-pen-col="${col}"></span>`
+          ).join('')}
+          <button class="btn btn-sm" id="m1UndoBtn">↩ 復原</button>
+          <button class="btn btn-sm" id="m1ClearBtn">🧹 清除</button>
+          ${ctxObj.hwRevealed ? `
+            <button class="btn btn-green btn-sm" id="m1MarkOk">⭕ 我寫對了</button>
+            <button class="btn btn-rose btn-sm" id="m1MarkNg">❌ 再練一次</button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  ws.innerHTML = `
+    <section class="panel panel-left">
+      <div class="q-meta">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tag-pill">${isMistakeMode ? '📓 錯題複習' : `複習卷(${sheetCn}) 第 ${q.qnum} 題`}</span>
+          <span class="tag-pill sky">${dirLabel}</span>
+          <span style="font-size:13.5px;font-weight:800;color:#7E6B60;">第 ${curIdx + 1} / ${totalQ} 題（共 ${q.blanks.length} 格）</span>
+        </div>
+        <div class="progress-dots">${dotsHTML}</div>
+      </div>
+      <div class="sentence-stage">
+        <div class="ruby-flow" style="--han-size:34px;--zhu-size:11px;">${sentenceHTML}</div>
+      </div>
+      <div class="q-footer">
+        <div class="mascot-bubble ${ctxObj.feedback.mood === 'good' ? 'good' : ctxObj.feedback.mood === 'bad' ? 'bad' : ''}">
+          ${mascotSVG(ctxObj.feedback.mood, 34)}
+          <span>${ctxObj.feedback.text}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-right">
+      ${rightHTML}
+    </section>
+  `;
+
+  // Bind jump to blank
+  ws.querySelectorAll('[data-blank-jump]').forEach(el => {
+    el.onclick = () => {
+      const idx = Number(el.dataset.blankJump);
+      if (q.blanks[idx].status === 'pending') {
+        ctxObj.blankIdx = idx;
+        ctxObj.hwRevealed = false;
+        ctxObj.hwTrace = false;
+        render();
+      }
+    };
+  });
+
+  if (q.completed) {
+    document.getElementById('m1NextQBtn').onclick = () => {
+      if (isMistakeMode) {
+        if (ctxObj.idx + 1 < ctxObj.queue.length) {
+          ctxObj.idx++;
+          ctxObj.blankIdx = 0;
+          ctxObj.hwRevealed = false;
+          ctxObj.hwTrace = false;
+          ctxObj.showZhuyinHint = false;
+          ctxObj.feedback = { mood: 'happy', text: '繼續攻克下一道錯題！' };
+        } else {
+          ctxObj.finished = true;
+        }
+      } else {
+        if (ctxObj.qIdx + 1 < ctxObj.round.length) {
+          ctxObj.qIdx++;
+          ctxObj.blankIdx = 0;
+          ctxObj.hwRevealed = false;
+          ctxObj.hwTrace = false;
+          ctxObj.feedback = { mood: 'happy', text: '照著高亮的格子一格一格完成喔！' };
+        } else {
+          ctxObj.finished = true;
+        }
+      }
+      render();
+    };
+  } else if (answerMode === 'choice') {
+    ws.querySelectorAll('[data-m1-opt]').forEach(btn => {
+      btn.onclick = () => handleM1Choice(btn.dataset.m1Opt, ctxObj, isMistakeMode);
+    });
+  } else {
+    const cv = document.getElementById('m1HwCanvas');
+    requestAnimationFrame(() => initCanvas(cv, 'm1'));
+    ws.querySelectorAll('[data-pen-col]').forEach(dot => {
+      dot.onclick = () => { S.penColor = dot.dataset.penCol; saveState(); render(); };
+    });
+    document.getElementById('m1UndoBtn').onclick = () => activeCanvases.get('m1')?.undo();
+    document.getElementById('m1ClearBtn').onclick = () => activeCanvases.get('m1')?.clear();
+    const revBtn = document.getElementById('m1RevealBtn');
+    if (revBtn) revBtn.onclick = () => { ctxObj.hwRevealed = true; render(); };
+    const trBtn = document.getElementById('m1TraceToggleBtn');
+    if (trBtn) trBtn.onclick = () => { ctxObj.hwTrace = !ctxObj.hwTrace; render(); };
+    const okBtn = document.getElementById('m1MarkOk');
+    if (okBtn) okBtn.onclick = () => handleM1SelfGrade(true, ctxObj, isMistakeMode);
+    const ngBtn = document.getElementById('m1MarkNg');
+    if (ngBtn) ngBtn.onclick = () => handleM1SelfGrade(false, ctxObj, isMistakeMode);
+  }
+}
+
+/* ---------- Render Module 2 (照樣寫句子 - 卷四) ---------- */
+function renderModule2() {
+  const ctrl = document.getElementById('ctrlBar');
+  const ws = document.getElementById('workspace');
+  const pat = APP_DATA.WS4[S.m2PatIdx];
+
+  ctrl.innerHTML = `
+    <div class="ctrl-group">
+      <span class="ctrl-label">複習卷(四) 句型</span>
+      <div class="seg">
+        ${APP_DATA.WS4.map((p, i) => `
+          <button class="seg-btn ${S.m2PatIdx===i?'active c-mint':''}" data-m2-pat="${i}">
+            第${p.num}題 ${S.m2Stamped[p.id] ? '⭐' : ''}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">練習模式</span>
+      <div class="seg">
+        <button class="seg-btn ${S.m2Mode==='brick'?'active c-peach':''}" data-m2-mode="brick">🧩 積木拼句</button>
+        <button class="seg-btn ${S.m2Mode==='vertical'?'active c-peach':''}" data-m2-mode="vertical">📝 原卷直式手寫</button>
+      </div>
+    </div>
+  `;
+
+  ctrl.querySelectorAll('[data-m2-pat]').forEach(b => b.onclick = () => selectM2Pattern(Number(b.dataset.m2Pat)));
+  ctrl.querySelectorAll('[data-m2-mode]').forEach(b => b.onclick = () => {
+    S.m2Mode = b.dataset.m2Mode; saveState(); selectM2Pattern(S.m2PatIdx);
+  });
+
+  if (S.m2Mode === 'brick') {
+    if (!M2.activeSlotId) {
+      const first = pat.slots.find(s => s.type === 'slot' && !s.mirror);
+      M2.activeSlotId = first ? first.id : null;
+    }
+    const activeSlot = pat.slots.find(s => s.id === M2.activeSlotId);
+    const brickKey = activeSlot?.mirror || M2.activeSlotId;
+    const bricks = pat.bricks[brickKey] || [];
+    const saved = S.m2SavedSentences[pat.id] || [];
+
+    ws.innerHTML = `
+      <section class="panel panel-left">
+        <div class="q-meta">
+          <span class="tag-pill mint">句型 ${pat.num}：${pat.title}</span>
+          ${S.m2Stamped[pat.id] ? '<span class="tag-pill lemon">⭐ 已蓋過關章</span>' : ''}
+        </div>
+        <div style="margin-bottom:10px;padding:10px 14px;border-radius:15px;background:#FFFBF3;border:2px solid #EBDCCB;">
+          <div style="font-size:13px;font-weight:900;color:#8D7869;margin-bottom:4px;">原卷例句</div>
+          <div class="ruby-flow" style="--han-size:26px;--zhu-size:9.5px;">${renderAnnotatedHTML(pat.example, true)}</div>
+        </div>
+        <div style="font-size:14px;font-weight:900;color:#594638;margin-bottom:6px;">👇 點選格子並換上你喜歡的積木：</div>
+        <div class="ws4-brick-sentence">
+          ${pat.slots.map(s => {
+            if (s.type === 'fixed') {
+              return `<div class="ws4-fixed-chip"><div class="ruby-flow">${renderAnnotatedHTML(s.text, true)}</div></div>`;
+            }
+            const filled = M2.brickFilled[s.id];
+            const isAct = (M2.activeSlotId === s.id) || (s.mirror && M2.activeSlotId === s.mirror);
+            return `<div class="ws4-slot-chip ${isAct?'active':''} ${filled?'filled':''}" data-ws4-slot="${s.mirror || s.id}">
+              ${filled
+                ? `<div class="ruby-flow">${renderAnnotatedHTML(filled.text, true)}</div>`
+                : `<span class="ws4-slot-hint">${s.label}</span>`
+              }
+            </div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn btn-mint" id="m2CheckBtn">✨ 檢查句子</button>
+          <button class="btn btn-sm" id="m2ResetBricks">重新拼句</button>
+        </div>
+        <div class="q-footer">
+          <div class="mascot-bubble ${M2.feedback.mood==='good'?'good':M2.feedback.mood==='bad'?'bad':''}">
+            ${mascotSVG(M2.feedback.mood, 34)}
+            <span>${M2.feedback.text}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-right">
+        <div class="answer-header">
+          <div class="answer-prompt">🧱 選擇「${activeSlot ? activeSlot.label : ''}」積木</div>
+          <span class="tag-pill sky">共 ${bricks.length} 張詞卡</span>
+        </div>
+        <div class="brick-tray">
+          ${bricks.map((b, bi) => {
+            const cur = M2.brickFilled[brickKey];
+            const isSel = cur && cur.text === b.text;
+            return `<button class="brick-btn ${isSel?'selected':''}" data-brick-idx="${bi}">
+              <div class="ruby-flow">${renderAnnotatedHTML(b.text, true)}</div>
+            </button>`;
+          }).join('')}
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-size:13.5px;font-weight:900;color:#7E6B60;">📖 我造過的好句子（${saved.length}）</div>
+          <div class="saved-sentences">
+            ${saved.length === 0
+              ? '<div style="font-size:13px;color:#A59384;padding:6px 2px;">拼出正確句子就會收藏在這裡喔！</div>'
+              : saved.map(s => `<div class="saved-item">⭐ ${s}</div>`).join('')
+            }
+          </div>
+        </div>
+      </section>
+    `;
+
+    ws.querySelectorAll('[data-ws4-slot]').forEach(el => {
+      el.onclick = () => { M2.activeSlotId = el.dataset.ws4Slot; render(); };
+    });
+    ws.querySelectorAll('[data-brick-idx]').forEach(btn => {
+      btn.onclick = () => pickM2Brick(brickKey, bricks[Number(btn.dataset.brickIdx)]);
+    });
+    document.getElementById('m2CheckBtn').onclick = checkM2BrickSentence;
+    document.getElementById('m2ResetBricks').onclick = () => {
+      M2.brickFilled = {};
+      const first = pat.slots.find(s => s.type === 'slot' && !s.mirror);
+      M2.activeSlotId = first ? first.id : null;
+      M2.feedback = { mood: 'happy', text: '清空囉！再拼出一個全新的句子吧！' };
+      render();
+    };
+  } else {
+    // Mode B: Authentic Vertical Worksheet Table + Handwriting Canvases
+    let writeIdx = 0;
+    const rowsHTML = pat.verticalCells.map(cell => {
+      if (cell.type === 'fixed' || cell.type === 'punct') {
+        return `<div class="vrow" style="flex:${cell.flex};">
+          <div class="vcell-shared">
+            <div class="ruby-flow" style="flex-direction:column;gap:2px;">${renderAnnotatedHTML(cell.text, true)}</div>
+          </div>
+        </div>`;
+      } else {
+        const cid = `ws4_cv_${writeIdx++}`;
+        return `<div class="vrow" style="flex:${cell.flex};">
+          <div class="vcell-example">
+            <div class="ruby-flow" style="flex-direction:column;gap:2px;">${renderAnnotatedHTML(cell.example, true)}</div>
+          </div>
+          <div class="vcell-write">
+            <span class="vcell-placeholder">${cell.label}</span>
+            <canvas class="hw-canvas" id="${cid}" data-ws4-cv="${cid}"></canvas>
+          </div>
+        </div>`;
+      }
+    }).join('');
+
+    ws.innerHTML = `
+      <div class="panel panel-full">
+        <div class="vsheet-wrap">
+          <div class="vsheet-table">
+            <div class="vcol-grid">${rowsHTML}</div>
+          </div>
+
+          <div class="vsheet-side">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span class="tag-pill mint">原卷直式練習 · 第 ${pat.num} 題</span>
+                ${S.m2Stamped[pat.id] ? '<span class="tag-pill lemon">⭐ 已過關</span>' : ''}
+              </div>
+              <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#6E5B4F;line-height:1.5;">
+                右邊是學校考卷的例句，中間黃色是共用固定字。請用手指或 Apple Pencil 在左邊空白格寫出你自己的新句子！
+              </p>
+              <div class="hw-tools" style="justify-content:flex-start;margin-bottom:12px;">
+                ${['#3B2F2F','#2D6CDF','#D64550'].map(col =>
+                  `<span class="color-dot ${S.penColor===col?'active':''}" style="background:${col}" data-pen-col="${col}"></span>`
+                ).join('')}
+                <button class="btn btn-sm" id="ws4ClearAll">🧹 全部清除</button>
+                <button class="btn btn-sky btn-sm" id="ws4IdeaBtn">${M2.showIdeas ? '隱藏靈感卡' : '💡 靈感小卡'}</button>
+              </div>
+
+              ${M2.showIdeas ? `
+                <div class="idea-box">
+                  <div style="font-size:14px;font-weight:900;">💡 造句靈感參考</div>
+                  <div class="idea-list">
+                    ${pat.ideas.map(idStr => `<div class="idea-pill"><div class="ruby-flow">${renderAnnotatedHTML(idStr, true)}</div></div>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-green" id="ws4StampBtn" style="width:100%;padding:13px;">⭐ 請大人檢查：蓋上過關章</button>
+              <div class="mascot-bubble ${M2.feedback.mood==='good'?'good':''}">
+                ${mascotSVG(M2.feedback.mood, 34)}
+                <span>${M2.feedback.text}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    requestAnimationFrame(() => {
+      ws.querySelectorAll('[data-ws4-cv]').forEach(cv => initCanvas(cv, cv.dataset.ws4Cv));
+    });
+    ws.querySelectorAll('[data-pen-col]').forEach(dot => {
+      dot.onclick = () => { S.penColor = dot.dataset.penCol; saveState(); render(); };
+    });
+    document.getElementById('ws4ClearAll').onclick = () => {
+      activeCanvases.forEach(c => c.clear());
+    };
+    document.getElementById('ws4IdeaBtn').onclick = () => {
+      M2.showIdeas = !M2.showIdeas; render();
+    };
+    document.getElementById('ws4StampBtn').onclick = () => {
+      if (!S.m2Stamped[pat.id]) addStar(2);
+      S.m2Stamped[pat.id] = true;
+      saveState();
+      M2.feedback = { mood: 'good', text: `第 ${pat.num} 題直式造句過關！好厲害喔！⭐` };
+      render();
+    };
+  }
+}
+
+/* ---------- Render Module 3 (成語挑戰 - 卷五＆卷六) ---------- */
+function renderModule3() {
+  const ctrl = document.getElementById('ctrlBar');
+  const ws = document.getElementById('workspace');
+
+  const allPool = getM3AllPool(S.m3Scope);
+  const usedCnt = (S.m3UsedPools[S.m3Scope] || []).length;
+  const remainCnt = allPool.length - usedCnt;
+
+  ctrl.innerHTML = `
+    <div class="ctrl-group">
+      <span class="ctrl-label">範圍</span>
+      <div class="seg">
+        ${[['ws5','卷(五) 成語填空'],['ws6','卷(六) 成語選擇'],['mix','五＋六混考']].map(([v,lbl]) =>
+          `<button class="seg-btn ${S.m3Scope===v?'active c-lemon':''}" data-m3-scope="${v}">${lbl}</button>`
+        ).join('')}
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">卷(五)作答</span>
+      <div class="seg">
+        <button class="seg-btn ${S.m3AnswerMode==='choice'?'active c-mint':''}" data-m3-mode="choice">👆 點選快刷</button>
+        <button class="seg-btn ${S.m3AnswerMode==='write'?'active c-mint':''}" data-m3-mode="write">✍️ 手寫練字</button>
+      </div>
+      <div class="pool-info">
+        <span>6題/回合 · 尚餘 ${remainCnt} 題</span>
+        <button class="icon-btn" id="m3NewRoundBtn" style="padding:2px 8px;font-size:12px;">換一輪</button>
+      </div>
+    </div>
+  `;
+
+  ctrl.querySelectorAll('[data-m3-scope]').forEach(b => b.onclick = () => {
+    S.m3Scope = b.dataset.m3Scope; saveState(); startM3Round();
+  });
+  ctrl.querySelectorAll('[data-m3-mode]').forEach(b => b.onclick = () => {
+    S.m3AnswerMode = b.dataset.m3Mode; M3.hwRevealed = false; M3.hwTrace = false; saveState(); render();
+  });
+  document.getElementById('m3NewRoundBtn').onclick = () => startM3Round();
+
+  if (M3.round.length === 0) {
+    startM3Round();
+    return;
+  }
+
+  if (M3.finished) {
+    const perfect = M3.round.filter(x => !x.hadAnyWrong).length;
+    ws.innerHTML = `
+      <div class="panel panel-full">
+        <div class="round-summary">
+          <div class="stamp-circle"><span>${perfect}/6</span><span style="font-size:14px;">成語達人</span></div>
+          <h2 style="margin:4px 0 0;font-size:26px;">本輪 6 題成語挑戰完成！🏮</h2>
+          <p style="margin:0;font-size:16px;color:#7E6B60;">同一回合絕不重複相同成語，再玩一輪會自動抽出還沒練過的題目喔！</p>
+          <div style="display:flex;gap:12px;margin-top:8px;">
+            <button class="btn btn-lemon" id="m3NextRoundBtn">再來 6 題（不重複） →</button>
+            ${S.mistakes.length > 0 ? `<button class="btn btn-primary" id="m3GoMistakes">去錯題本複習 (${S.mistakes.length})</button>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('m3NextRoundBtn').onclick = () => startM3Round();
+    const gm = document.getElementById('m3GoMistakes');
+    if (gm) gm.onclick = () => { S.mod = 'mistakes'; M4.practicing = false; saveState(); render(); };
+    return;
+  }
+
+  renderIdiomPanels(ws, M3, S.m3AnswerMode, false);
+}
+
+function renderIdiomPanels(ws, ctxObj, answerMode, isMistakeMode) {
+  const item = isMistakeMode ? ctxObj.queue[ctxObj.idx].instance : ctxObj.round[ctxObj.qIdx];
+  const totalQ = isMistakeMode ? ctxObj.queue.length : ctxObj.round.length;
+  const curIdx = isMistakeMode ? ctxObj.idx : ctxObj.qIdx;
+
+  const dotsHTML = (isMistakeMode ? ctxObj.queue : ctxObj.round).map((x, i) => {
+    const inst = isMistakeMode ? x.instance : x;
+    let c = 'pdot';
+    if (i === curIdx) c += ' current';
+    else if (inst.completed) c += inst.hadAnyWrong ? ' wrong' : ' done';
+    return `<span class="${c}"></span>`;
+  }).join('');
+
+  if (item.kind === 'ws5') {
+    const curBIdx = isMistakeMode ? ctxObj.blankIdx : ctxObj.blankPosIdx;
+    const activeBlank = item.blankStates[curBIdx];
+
+    const tilesHTML = item.chars.map((ch, pos) => {
+      const bi = item.blankStates.findIndex(b => b.pos === pos);
+      if (bi === -1) {
+        return `<div class="idiom-tile">${renderRubyCharHTML(ch, APP_DATA.BASE_ZHUYIN[ch], true)}</div>`;
+      }
+      const b = item.blankStates[bi];
+      const isAct = !item.completed && bi === curBIdx;
+      const cls = `idiom-tile blank ${isAct?'active':''} ${b.status==='correct'?'ok':b.status==='wrong'?'ng':''}`;
+      return `<div class="${cls}" data-ws5-jump="${bi}">
+        ${b.status !== 'pending'
+          ? renderRubyCharHTML(b.ans, b.zy, false)
+          : (ctxObj.showZhuyinHint
+              ? `<div style="--zhu-size:20px;">${renderZhuyinHTML(b.zy)}</div>`
+              : `<span style="font-size:30px;color:#CBB9A6;font-weight:900;">？</span>`)
+        }
+      </div>`;
+    }).join('');
+
+    let rightHTML = '';
+    if (item.completed) {
+      rightHTML = `
+        <div class="round-summary">
+          <div class="stamp-circle" style="width:98px;height:98px;font-size:20px;">
+            ${item.hadAnyWrong ? '<span>記住了!</span>' : '<span>超棒!</span>'}
+          </div>
+          <div style="font-size:26px;font-weight:900;">${item.idiomKey}</div>
+          <button class="btn btn-lemon" id="idiomNextBtn" style="font-size:18px;padding:12px 26px;">
+            ${curIdx + 1 < totalQ ? '下一題 →' : '看本輪成績 🎉'}
+          </button>
+        </div>
+      `;
+    } else if (answerMode === 'choice') {
+      rightHTML = `
+        <div class="answer-header">
+          <div class="answer-prompt">填入第 ${activeBlank.pos + 1} 個字</div>
+          <button class="btn btn-sm" id="ws5HintToggle">${ctxObj.showZhuyinHint ? '隱藏注音提示' : '💡 偷看注音'}</button>
+        </div>
+        <div class="choice-grid">
+          ${activeBlank.options.map(opt => {
+            const isFlash = ctxObj.wrongOptFlash === opt;
+            return `<button class="choice-card big-char ${isFlash?'picked-ng':''}" data-ws5-opt="${opt}">${opt}</button>`;
+          }).join('')}
+        </div>
+      `;
+    } else {
+      // WS5 Handwriting Mode (1 or 2 side-by-side Tianzige!)
+      const isDual = item.blankStates.length === 2;
+      rightHTML = `
+        <div class="answer-header">
+          <div class="answer-prompt">寫出空格裡的國字（共 ${item.blankStates.length} 字）</div>
+          <button class="btn btn-sm" id="ws5HintToggle">${ctxObj.showZhuyinHint ? '隱藏注音' : '💡 偷看注音'}</button>
+        </div>
+        <div class="hw-area">
+          <div class="hw-canvas-row">
+            ${item.blankStates.map((b, bi) => `
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div class="hw-box-wrap tian ${isDual?'dual':''}">
+                  ${guideSVG('tian')}
+                  <div class="hw-trace-overlay ${ctxObj.hwTrace?'show':''}">
+                    <span class="hw-trace-char">${b.ans}</span>
+                  </div>
+                  <canvas class="hw-canvas" id="ws5Cv_${bi}" data-ws5-cv="${bi}"></canvas>
+                </div>
+                <div style="font-size:13px;font-weight:900;color:#7E6B60;">
+                  第 ${b.pos + 1} 字 ${ctxObj.hwRevealed ? `<span style="color:#1E6B40;font-size:18px;margin-left:4px;">→ ${b.ans}</span>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="hw-tools">
+            ${['#3B2F2F','#2D6CDF','#D64550'].map(col =>
+              `<span class="color-dot ${S.penColor===col?'active':''}" style="background:${col}" data-pen-col="${col}"></span>`
+            ).join('')}
+            <button class="btn btn-sm" id="ws5ClearAll">🧹 清除</button>
+            ${!ctxObj.hwRevealed
+              ? `<button class="btn btn-lemon btn-sm" id="ws5RevealBtn">👀 看答案</button>`
+              : `
+                <button class="btn btn-sm" id="ws5TraceBtn">${ctxObj.hwTrace?'隱藏描紅':'描紅參考'}</button>
+                <button class="btn btn-green btn-sm" id="ws5MarkOk">⭕ 都寫對了</button>
+                <button class="btn btn-rose btn-sm" id="ws5MarkNg">❌ 再練一次</button>
+              `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    ws.innerHTML = `
+      <section class="panel panel-left">
+        <div class="q-meta">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="tag-pill lemon">${isMistakeMode ? '📓 錯題複習' : '卷(五) 成語填空'}</span>
+            <span class="tag-pill sky">${item.lesson}</span>
+            <span style="font-size:13.5px;font-weight:800;color:#7E6B60;">第 ${curIdx + 1} / ${totalQ} 題</span>
+          </div>
+          <div class="progress-dots">${dotsHTML}</div>
+        </div>
+        <div class="sentence-stage" style="justify-content:center;">
+          <div class="idiom-slots-row">${tilesHTML}</div>
+          <div class="idiom-desc-card">
+            <div style="font-size:13px;font-weight:900;color:#9A6E1C;margin-bottom:5px;">📖 成語解釋提示</div>
+            <div class="ruby-flow">${renderAnnotatedHTML(item.desc, true)}</div>
+          </div>
+        </div>
+        <div class="q-footer">
+          <div class="mascot-bubble ${ctxObj.feedback.mood==='good'?'good':ctxObj.feedback.mood==='bad'?'bad':''}">
+            ${mascotSVG(ctxObj.feedback.mood, 34)}
+            <span>${ctxObj.feedback.text}</span>
+          </div>
+        </div>
+      </section>
+      <section class="panel panel-right">${rightHTML}</section>
+    `;
+
+    ws.querySelectorAll('[data-ws5-jump]').forEach(el => {
+      el.onclick = () => {
+        const bi = Number(el.dataset.ws5Jump);
+        if (item.blankStates[bi].status === 'pending') {
+          if (isMistakeMode) ctxObj.blankIdx = bi; else ctxObj.blankPosIdx = bi;
+          render();
+        }
+      };
+    });
+    const ht = document.getElementById('ws5HintToggle');
+    if (ht) ht.onclick = () => { ctxObj.showZhuyinHint = !ctxObj.showZhuyinHint; render(); };
+
+    if (item.completed) {
+      document.getElementById('idiomNextBtn').onclick = () => advanceIdiomQuestion(ctxObj, isMistakeMode);
+    } else if (answerMode === 'choice') {
+      ws.querySelectorAll('[data-ws5-opt]').forEach(btn => {
+        btn.onclick = () => handleWs5Choice(btn.dataset.ws5Opt, ctxObj, isMistakeMode);
+      });
+    } else {
+      requestAnimationFrame(() => {
+        ws.querySelectorAll('[data-ws5-cv]').forEach(cv => initCanvas(cv, 'ws5_' + cv.dataset.ws5Cv));
+      });
+      ws.querySelectorAll('[data-pen-col]').forEach(dot => {
+        dot.onclick = () => { S.penColor = dot.dataset.penCol; saveState(); render(); };
+      });
+      document.getElementById('ws5ClearAll').onclick = () => activeCanvases.forEach(c => c.clear());
+      const rv = document.getElementById('ws5RevealBtn');
+      if (rv) rv.onclick = () => { ctxObj.hwRevealed = true; render(); };
+      const tr = document.getElementById('ws5TraceBtn');
+      if (tr) tr.onclick = () => { ctxObj.hwTrace = !ctxObj.hwTrace; render(); };
+      const ok = document.getElementById('ws5MarkOk');
+      if (ok) ok.onclick = () => handleWs5SelfGrade(true, ctxObj, isMistakeMode);
+      const ng = document.getElementById('ws5MarkNg');
+      if (ng) ng.onclick = () => handleWs5SelfGrade(false, ctxObj, isMistakeMode);
+    }
+  } else {
+    // WS6: Idiom Scenario Multiple Choice
+    ws.innerHTML = `
+      <section class="panel panel-left">
+        <div class="q-meta">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="tag-pill peach">${isMistakeMode ? '📓 錯題複習' : '卷(六) 成語選擇'}</span>
+            <span style="font-size:13.5px;font-weight:800;color:#7E6B60;">第 ${curIdx + 1} / ${totalQ} 題</span>
+          </div>
+          <div class="progress-dots">${dotsHTML}</div>
+        </div>
+        <div class="sentence-stage">
+          <div class="ruby-flow" style="--han-size:27px;--zhu-size:10px;">${renderAnnotatedHTML(item.question, true)}</div>
+        </div>
+        <div class="q-footer">
+          <div class="mascot-bubble ${ctxObj.feedback.mood==='good'?'good':ctxObj.feedback.mood==='bad'?'bad':''}">
+            ${mascotSVG(ctxObj.feedback.mood, 34)}
+            <span>${ctxObj.feedback.text}</span>
+          </div>
+          ${item.completed ? `<button class="btn btn-lemon" id="idiomNextBtn">${curIdx + 1 < totalQ ? '下一題 →' : '看成績 🎉'}</button>` : ''}
+        </div>
+      </section>
+
+      <section class="panel panel-right">
+        <div class="answer-header">
+          <div class="answer-prompt">選出最適合的成語</div>
+          ${item.completed ? `<span class="tag-pill mint">${item.lesson}</span>` : ''}
+        </div>
+        <div class="choice-grid">
+          ${item.options.map(opt => {
+            const isOk = item.completed && opt === item.answer;
+            const isNg = ctxObj.wrongOptFlash === opt;
+            return `<button class="idiom-choice-card ${isOk?'picked-ok':''} ${isNg?'picked-ng':''}" data-ws6-opt="${opt}">
+              <div class="ruby-flow" style="justify-content:center;">${renderAnnotatedHTML(opt, true)}</div>
+            </button>`;
+          }).join('')}
+        </div>
+      </section>
+    `;
+
+    if (item.completed) {
+      document.getElementById('idiomNextBtn').onclick = () => advanceIdiomQuestion(ctxObj, isMistakeMode);
+    } else {
+      ws.querySelectorAll('[data-ws6-opt]').forEach(btn => {
+        btn.onclick = () => handleWs6Choice(btn.dataset.ws6Opt, ctxObj, isMistakeMode);
+      });
+    }
+  }
+}
+
+function advanceIdiomQuestion(ctxObj, isMistakeMode) {
+  if (isMistakeMode) {
+    if (ctxObj.idx + 1 < ctxObj.queue.length) {
+      ctxObj.idx++;
+      ctxObj.blankIdx = 0;
+      ctxObj.showZhuyinHint = false;
+      ctxObj.hwRevealed = false;
+      ctxObj.hwTrace = false;
+      ctxObj.feedback = { mood: 'happy', text: '繼續攻克下一道錯題！' };
+    } else {
+      ctxObj.finished = true;
+    }
+  } else {
+    if (ctxObj.qIdx + 1 < ctxObj.round.length) {
+      ctxObj.qIdx++;
+      ctxObj.blankPosIdx = 0;
+      ctxObj.showZhuyinHint = false;
+      ctxObj.hwRevealed = false;
+      ctxObj.hwTrace = false;
+      ctxObj.feedback = { mood: 'happy', text: '選出或寫出正確的成語吧！' };
+    } else {
+      ctxObj.finished = true;
+    }
+  }
+  render();
+}
+
+/* ---------- Render Module 4 (錯題本) ---------- */
+function renderModule4() {
+  const ctrl = document.getElementById('ctrlBar');
+  const ws = document.getElementById('workspace');
+
+  if (M4.practicing) {
+    ctrl.innerHTML = `
+      <div class="ctrl-group">
+        <button class="btn btn-sm" id="m4BackList">← 返回錯題清單</button>
+        <span class="tag-pill lavender">錯題特訓中（第 ${Math.min(M4.idx+1, M4.queue.length)} / ${M4.queue.length} 題）</span>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">作答方式</span>
+        <div class="seg">
+          <button class="seg-btn ${S.m4AnswerMode==='choice'?'active c-mint':''}" data-m4-mode="choice">👆 點選快刷</button>
+          <button class="seg-btn ${S.m4AnswerMode==='write'?'active c-mint':''}" data-m4-mode="write">✍️ 手寫練字</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('m4BackList').onclick = () => { M4.practicing = false; render(); };
+    ctrl.querySelectorAll('[data-m4-mode]').forEach(b => b.onclick = () => {
+      S.m4AnswerMode = b.dataset.m4Mode; M4.hwRevealed = false; M4.hwTrace = false; saveState(); render();
+    });
+
+    if (M4.finished) {
+      ws.innerHTML = `
+        <div class="panel panel-full">
+          <div class="round-summary">
+            <div class="stamp-circle"><span>攻克 ${M4.clearedCount} 題</span></div>
+            <h2 style="margin:4px 0 0;font-size:26px;">錯題特訓完成！🌟</h2>
+            <p style="margin:0;font-size:16px;color:#7E6B60;">
+              ${S.mistakes.length === 0 ? '太厲害了！錯題本已經全部清空！' : `目前錯題本還剩 ${S.mistakes.length} 題，隨時可以再回來挑戰！`}
+            </p>
+            <button class="btn btn-primary" id="m4DoneBtn">回到錯題本</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('m4DoneBtn').onclick = () => { M4.practicing = false; render(); };
+      return;
+    }
+
+    const curItem = M4.queue[M4.idx];
+    if (curItem.type === 'ws123') {
+      renderM1QuestionPanels(ws, M4, S.m4AnswerMode, true);
+    } else {
+      renderIdiomPanels(ws, M4, S.m4AnswerMode, true);
+    }
+    return;
+  }
+
+  // Mistake List View
+  const filtered = S.mistakes.filter(m => {
+    if (S.m4Filter === 'all') return true;
+    if (S.m4Filter === 'ws123') return m.type === 'ws123';
+    return m.type === 'ws5' || m.type === 'ws6';
+  });
+
+  ctrl.innerHTML = `
+    <div class="ctrl-group">
+      <span class="ctrl-label">篩選</span>
+      <div class="seg">
+        ${[['all','全部錯題'],['ws123','國字注音'],['ws56','成語挑戰']].map(([v,lbl]) =>
+          `<button class="seg-btn ${S.m4Filter===v?'active c-lavender':''}" data-m4-filter="${v}">${lbl}</button>`
+        ).join('')}
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <button class="btn btn-primary btn-sm" id="m4StartBtn" ${filtered.length===0?'disabled':''}>🚀 開始複習這 ${filtered.length} 題</button>
+      ${S.mistakes.length > 0 ? `<button class="btn btn-sm" id="m4ClearBtn">清空錯題本</button>` : ''}
+    </div>
+  `;
+
+  ctrl.querySelectorAll('[data-m4-filter]').forEach(b => b.onclick = () => {
+    S.m4Filter = b.dataset.m4Filter; saveState(); render();
+  });
+  document.getElementById('m4StartBtn').onclick = startMistakePractice;
+  const clr = document.getElementById('m4ClearBtn');
+  if (clr) clr.onclick = () => { S.mistakes = []; saveState(); render(); };
+
+  if (filtered.length === 0) {
+    ws.innerHTML = `
+      <div class="panel panel-full">
+        <div class="empty-state">
+          <div style="font-size:64px;">🎉</div>
+          <h2 style="margin:0;color:#4A3931;">目前沒有待複習的錯題！</h2>
+          <p style="margin:0;font-size:15.5px;">練習國字注音或成語時，答錯的題目會自動收集到這裡喔！</p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const cardsHTML = filtered.map(m => {
+    let badge = '', preview = '';
+    if (m.type === 'ws123') {
+      const raw = APP_DATA.WS123.find(q => q.id === m.id);
+      const sheetCn = ['','一','二','三'][raw.sheet];
+      const dirLbl = m.dirMode === 'rev' ? '反向' : m.dirMode === 'both' ? '雙向' : '原卷';
+      badge = `<span class="tag-pill">卷(${sheetCn}) 第${raw.qnum}題 · ${dirLbl}</span>`;
+      preview = raw.parts.map(p => typeof p === 'string' ? stripAnnotations(p) : `【${p.b}】`).join('');
+    } else if (m.type === 'ws5') {
+      const raw = APP_DATA.WS5.find(x => x.id === m.id);
+      badge = `<span class="tag-pill lemon">卷(五) 成語填空 · ${raw.lesson}</span>`;
+      preview = `${raw.idiomKey} — ${stripAnnotations(raw.desc)}`;
+    } else {
+      const raw = APP_DATA.WS6.find(x => x.id === m.id);
+      badge = `<span class="tag-pill peach">卷(六) 成語選擇 · 第${raw.num}題</span>`;
+      preview = stripAnnotations(raw.question).slice(0, 42) + '…';
+    }
+    return `
+      <div class="mistake-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          ${badge}
+          <button class="icon-btn" data-del-mistake="${m.key}" style="font-size:12px;">移除</button>
+        </div>
+        <div class="mistake-preview">${preview}</div>
+      </div>
+    `;
+  }).join('');
+
+  ws.innerHTML = `
+    <div class="panel panel-full">
+      <div class="mistake-list">${cardsHTML}</div>
+    </div>
+  `;
+
+  ws.querySelectorAll('[data-del-mistake]').forEach(btn => {
+    btn.onclick = () => { removeMistake(btn.dataset.delMistake); render(); };
+  });
+}
+
+/* =========================================================
+   11. Global Event Listeners & Boot
+   ========================================================= */
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.onclick = () => {
+    S.mod = tab.dataset.mod;
+    M4.practicing = false;
+    saveState();
+    render();
+  };
+});
+
+document.getElementById('toggleAuxZhuyin').onclick = () => {
+  S.auxZhuyin = !S.auxZhuyin;
+  saveState();
+  updateTopBadges();
+};
+
+const modal = document.getElementById('confirmModal');
+document.getElementById('resetAllBtn').onclick = () => modal.classList.add('open');
+document.getElementById('modalCancel').onclick = () => modal.classList.remove('open');
+document.getElementById('modalOk').onclick = () => {
+  localStorage.removeItem(STORAGE_KEY);
+  S = structuredClone(defaultState);
+  M1.round = [];
+  M3.round = [];
+  M4.practicing = false;
+  modal.classList.remove('open');
+  render();
+};
+
+window.addEventListener('resize', () => {
+  // Re-fit canvas cleanly on iPad rotation
+  if (S.mod === 'ws4' && S.m2Mode === 'vertical') render();
+  else if (S.mod === 'ws123' && S.m1AnswerMode === 'write') render();
+  else if (S.mod === 'ws56' && S.m3AnswerMode === 'write') render();
+});
+
+// Boot
+render();
+</script>
+</body>
+</html>
